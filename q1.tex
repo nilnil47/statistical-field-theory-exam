@@ -20,6 +20,8 @@
 
 % Colors
 \usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
 
 % Hyperref must always be the last package loaded
 \usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
@@ -80,5 +82,12 @@ Depending on the parameters $\alpha$ and $\gamma$, the external potential $V(x)$
     \item \textbf{$\alpha = 0, \gamma > 0$:} The wall at $x=0$ vanishes, and the potential is finite at the origin ($V(0)=0$). It monotonically increases and diverges to $+\infty$ as $x \to 1^-$.
     \item \textbf{$\alpha = 0, \gamma = 0$:} The external potential is identically zero ($V(x) = 0$). The particles move freely within $(0,1)$ and only experience mutual repulsion.
 \end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{potential_plot.pdf}
+    \caption{Schematic plot of the external potential $V(x) = -\alpha \ln x - \gamma \ln(1-x)$ for several representative choices of $\alpha$ and $\gamma$.}
+    \label{fig:potential}
+\end{figure}
 
 \end{document}
