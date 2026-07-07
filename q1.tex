@@ -8,6 +8,7 @@
 % Math packages
 \usepackage{amsmath}
 \usepackage{amssymb}
+\newcommand{\dd}{\mathrm{d}}
 
 % Typography and spacing (Neil Dotan's instructions)
 \usepackage{microtype}
@@ -147,5 +148,72 @@ Rearranging this equation, we obtain the saddle-point equation valid on the supp
 \begin{equation}
     \boxed{-\alpha \ln x - \gamma \ln(1-x) - \int_{0}^{1} n(y) \ln|x-y| \, dy = \kappa}
 \end{equation}
+
+\subsection*{Part (d) - Family of one-cut solutions}
+
+First, we differentiate the saddle-point equation with respect to $x$. Since the derivative of $\ln|x-y|$ is $\frac{1}{x-y}$, the integral becomes a Cauchy Principal Value (P.V.) integral to handle the singularity:
+\begin{equation}
+    -\frac{\alpha}{x} + \frac{\gamma}{1-x} - \text{P.V.} \int_{x_-}^{x_+} \frac{n(y)}{x-y} \, dy = 0.
+\end{equation}
+Note that the integration bounds are reduced to $[x_-, x_+]$, which is the assumed support of the density. 
+
+We substitute the given ansatz for the density, $n_*(x) = \frac{K}{\pi x(1-x)}\sqrt{(x-x_-)(x_+-x)}$, into the P.V. integral:
+\begin{equation}
+    I = \text{P.V.} \int_{x_-}^{x_+} \frac{K}{\pi y(1-y)} \frac{\sqrt{(y-x_-)(x_+-y)}}{x-y} \, dy.
+\end{equation}
+
+To evaluate this, we use the partial fraction decomposition provided in the hint:
+\begin{equation}
+    \frac{1}{y(1-y)(x-y)} = \frac{1}{x}\frac{1}{y} - \frac{1}{1-x}\frac{1}{1-y} + \frac{1}{x(1-x)}\frac{1}{x-y}.
+\end{equation}
+Applying this to the integral $I$, it splits into three distinct integrals:
+\begin{align}
+    I = \frac{K}{x} &\left( \frac{1}{\pi} \int_{x_-}^{x_+} \frac{\sqrt{(y-x_-)(x_+-y)}}{y} \, dy \right) \nonumber \\
+    &- \frac{K}{1-x} \left( \frac{1}{\pi} \int_{x_-}^{x_+} \frac{\sqrt{(y-x_-)(x_+-y)}}{1-y} \, dy \right) \nonumber \\
+    &+ \frac{K}{x(1-x)} \left( \frac{1}{\pi} \text{P.V.} \int_{x_-}^{x_+} \frac{\sqrt{(y-x_-)(x_+-y)}}{x-y} \, dy \right).
+\end{align}
+
+Using the three integral identities provided in the hint (with $a=x_-$ and $b=x_+$), we evaluate each term. For convenience, let $\bar{x} = \frac{x_-+x_+}{2}$.
+\begin{align}
+    I &= \frac{K}{x} \left( \bar{x} - \sqrt{x_- x_+} \right) - \frac{K}{1-x} \left( 1 - \bar{x} - \sqrt{(1-x_-)(1-x_+)} \right) + \frac{K}{x(1-x)} \left( x - \bar{x} \right).
+\end{align}
+
+To simplify the third term, we use $\frac{1}{x(1-x)} = \frac{1}{x} + \frac{1}{1-x}$, which gives $\frac{K(x-\bar{x})}{x(1-x)} = \frac{K}{1-x} - \frac{K\bar{x}}{x} - \frac{K\bar{x}}{1-x}$. 
+Substituting this back and grouping the terms by $\frac{1}{x}$ and $\frac{1}{1-x}$:
+\begin{align}
+    I &= \left[ K\bar{x} - K\sqrt{x_-x_+} - K\bar{x} \right] \frac{1}{x} + \left[ -K + K\bar{x} + K\sqrt{(1-x_-)(1-x_+)} + K - K\bar{x} \right] \frac{1}{1-x} \nonumber \\
+    &= - \frac{K\sqrt{x_-x_+}}{x} + \frac{K\sqrt{(1-x_-)(1-x_+)}}{1-x}.
+\end{align}
+
+Now, we substitute the evaluated integral $I$ back into the differentiated saddle-point equation:
+\begin{equation}
+    -\frac{\alpha}{x} + \frac{\gamma}{1-x} - \left( - \frac{K\sqrt{x_-x_+}}{x} + \frac{K\sqrt{(1-x_-)(1-x_+)}}{1-x} \right) = 0.
+\end{equation}
+\begin{equation}
+    \frac{K\sqrt{x_-x_+} - \alpha}{x} - \frac{K\sqrt{(1-x_-)(1-x_+)} - \gamma}{1-x} = 0.
+\end{equation}
+
+For this equation to hold true for all $x$ within the support interval $(x_-, x_+)$, the numerators for both the $\frac{1}{x}$ and $\frac{1}{1-x}$ terms must independently vanish. This immediately gives:
+\begin{align}
+    K\sqrt{x_-x_+} &= \alpha, \label{eq:cond1} \\
+    K\sqrt{(1-x_-)(1-x_+)} &= \gamma. \label{eq:cond2}
+\end{align}
+
+Finally, to find $K$, we enforce the normalization condition $\int_{x_-}^{x_+} n_*(y) \, dy = 1$. 
+Using the partial fraction decomposition $\frac{1}{y(1-y)} = \frac{1}{y} + \frac{1}{1-y}$ and the first two integral identities from the hint:
+\begin{align}
+    1 &= \frac{K}{\pi} \int_{x_-}^{x_+} \frac{\sqrt{(y-x_-)(x_+-y)}}{y(1-y)} \, dy \nonumber \\
+    &= K \left[ \frac{1}{\pi} \int_{x_-}^{x_+} \frac{\sqrt{(y-x_-)(x_+-y)}}{y} \, dy + \frac{1}{\pi} \int_{x_-}^{x_+} \frac{\sqrt{(y-x_-)(x_+-y)}}{1-y} \, dy \right] \nonumber \\
+    &= K \left[ \left(\bar{x} - \sqrt{x_-x_+}\right) + \left(1 - \bar{x} - \sqrt{(1-x_-)(1-x_+)}\right) \right] \nonumber \\
+    &= K \left[ 1 - \sqrt{x_-x_+} - \sqrt{(1-x_-)(1-x_+)} \right].
+\end{align}
+Substituting the relations we just found ($\sqrt{x_-x_+} = \alpha/K$ and $\sqrt{(1-x_-)(1-x_+)} = \gamma/K$):
+\begin{align}
+    1 &= K \left( 1 - \frac{\alpha}{K} - \frac{\gamma}{K} \right) \nonumber \\
+    1 &= K - \alpha - \gamma \nonumber \\
+    K &= 1 + \alpha + \gamma.
+\end{align}
+
+This completes the proof that the saddle-point equation and normalization condition imply the requested relations for $K$, $\alpha$, and $\gamma$.
 
 \end{document}
