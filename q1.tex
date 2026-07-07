@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+% Using legalpaper and 1in margins as requested
+\usepackage[legalpaper, margin=1in]{geometry}
+\usepackage[english]{babel}
+
+% Math packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Typography and spacing (Neil Dotan's instructions)
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% Paragraph formatting
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+
+% Colors
+\usepackage[dvipsnames]{xcolor}
+
+% Hyperref must always be the last package loaded
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+\begin{document}
+
+\begin{center}
+    \Large \textbf{Statistical Field Theory - Home Exam} \\
+    \large \textbf{Question 1: The Jacobi Ensemble}
+\end{center}
+
+\vspace{1cm}
+
+\subsection*{Part (a) - Coulomb-gas interpretation}
+
+Start with the joint probability density function (PDF) for the eigenvalues:
+\begin{equation}
+    P_{N,\beta}(x_1,\dots,x_N) = \frac{1}{Z_{N,\beta}} \prod_{i=1}^{N}x_i^{\beta N\alpha}(1-x_i)^{\beta N\gamma} \prod_{i<j}|x_i-x_j|^{\beta}, \quad 0 < x_i < 1.
+\end{equation}
+
+To interpret this as a physical system in thermal equilibrium, we can express the PDF in the form of a canonical Boltzmann distribution, $P \propto \exp(-\beta H)$. We achieve this by writing the products as the exponential of a sum of logarithms:
+\begin{equation}
+    P_{N,\beta}(x_1,\dots,x_N) = \frac{1}{Z_{N,\beta}} \exp \left[ \beta N \sum_{i=1}^N \left( \alpha \ln x_i + \gamma \ln(1-x_i) \right) + \beta \sum_{i<j} \ln|x_i-x_j| \right].
+\end{equation}
+
+By factoring out $-\beta$, we can define the effective energy (or Hamiltonian) of the system:
+\begin{equation}
+    H(x_1, \dots, x_N) = N \sum_{i=1}^N V(x_i) - \sum_{i<j} \ln|x_i-x_j|,
+\end{equation}
+where $V(x)$ is identified as the external potential:
+\begin{equation}
+    V(x) = -\alpha \ln x - \gamma \ln(1-x).
+\end{equation}
+
+The normalization constant $Z_{N,\beta}$ is the partition function, obtained by integrating over all possible coordinates of the particles:
+\begin{equation}
+    Z_{N,\beta} = \int_{0}^{1} \cdots \int_{0}^{1} \exp\left(-\beta H(x_1,\dots,x_N)\right) \, dx_1 \cdots dx_N.
+\end{equation}
+
+\textbf{Physical Interpretation:}
+
+This Hamiltonian describes a one-dimensional Coulomb gas consisting of $N$ identically charged particles confined to the interval $(0,1)$. 
+\begin{itemize}
+    \item \textbf{Repulsion:} The interaction term, $W = -\sum_{i<j} \ln|x_i-x_j|$, represents a logarithmic (2D-like) Coulomb repulsion between every pair of particles.
+    \item \textbf{Confinement:} The term $N \sum_{i=1}^N V(x_i)$ is the total external potential energy. The prefactor $N$ is crucial; it scales the potential energy to be $O(N^2)$, which makes it extensive and able to compete with the logarithmic repulsion term (which consists of $N(N-1)/2 = O(N^2)$ pairwise interactions).
+\end{itemize}
+
+\textbf{The Role of the Logarithmic Walls:}
+
+The potential $V(x)$ diverges logarithmically at the boundaries of the interval. As $x \to 0^+$, the term $-\alpha \ln x \to \infty$, acting as an impenetrable wall that prevents particles from crossing $x=0$. Similarly, as $x \to 1^-$, the term $-\gamma \ln(1-x) \to \infty$, acting as a wall at $x=1$. These walls strongly repel the particles, ensuring they remain strictly confined within the interval $(0,1)$.
+
+\textbf{Schematic Behavior of the Potential:}
+
+Depending on the parameters $\alpha$ and $\gamma$, the external potential $V(x)$ takes different forms:
+\begin{itemize}
+    \item \textbf{$\alpha = \gamma > 0$:} The potential is a symmetric "U" shape, diverging to $+\infty$ at both $x=0$ and $x=1$, with a minimum perfectly centered at $x = 0.5$.
+    \item \textbf{$\alpha > \gamma > 0$:} The potential is an asymmetric "U" shape diverging at both boundaries. Because the repulsion from the $x=0$ wall is stronger ($\alpha > \gamma$), the minimum is shifted to the right, towards $x=1$.
+    \item \textbf{$\alpha = 0, \gamma > 0$:} The wall at $x=0$ vanishes, and the potential is finite at the origin ($V(0)=0$). It monotonically increases and diverges to $+\infty$ as $x \to 1^-$.
+    \item \textbf{$\alpha = 0, \gamma = 0$:} The external potential is identically zero ($V(x) = 0$). The particles move freely within $(0,1)$ and only experience mutual repulsion.
+\end{itemize}
+
+\end{document}
