@@ -216,4 +216,79 @@ Substituting the relations we just found ($\sqrt{x_-x_+} = \alpha/K$ and $\sqrt{
 
 This completes the proof that the saddle-point equation and normalization condition imply the requested relations for $K$, $\alpha$, and $\gamma$.
 
+\subsection*{Part (e) - Endpoint selection and final density}
+
+From the previous section, we established the conditions:
+\begin{align}
+    K\sqrt{x_-x_+} &= \alpha, \\
+    K\sqrt{(1-x_-)(1-x_+)} &= \gamma.
+\end{align}
+
+As guided, we define the parameters $r = \frac{\alpha}{K}$ and $s = \frac{\gamma}{K}$. Squaring both equations yields:
+\begin{align}
+    x_-x_+ &= r^2, \label{eq:r2} \\
+    (1-x_-)(1-x_+) &= s^2. \label{eq:s2}
+\end{align}
+
+Expanding the second equation gives $1 - x_- - x_+ + x_-x_+ = s^2$. Substituting the first equation ($x_-x_+ = r^2$) into this expansion allows us to isolate the sum of the endpoints:
+\begin{align}
+    1 - (x_- + x_+) + r^2 &= s^2 \nonumber \\
+    x_- + x_+ &= 1 + r^2 - s^2. \label{eq:sum}
+\end{align}
+
+We now have a system of two equations for the sum and product of the endpoints. We can write $x_+$ in terms of $x_-$ using $x_+ = \frac{r^2}{x_-}$ and substitute it into the sum equation:
+\begin{equation}
+    x_- + \frac{r^2}{x_-} = 1 + r^2 - s^2.
+\end{equation}
+Multiplying through by $x_-$ yields a quadratic equation:
+\begin{equation}
+    x_-^2 - (1 + r^2 - s^2)x_- + r^2 = 0.
+\end{equation}
+Because the sum and product equations are perfectly symmetric with respect to $x_+$ and $x_-$, $x_+$ satisfies the exact same quadratic equation. The two roots of this equation naturally correspond to $x_-$ (the smaller root) and $x_+$ (the larger root). Applying the quadratic formula:
+\begin{equation}
+    x_{\pm} = \frac{1}{2}\left[ 1 + r^2 - s^2 \pm \sqrt{(1 + r^2 - s^2)^2 - 4r^2} \right].
+\end{equation}
+
+Substituting $K = 1+\alpha+\gamma$, we conclude that the limiting spectral density is:
+\begin{equation}
+    n_*(x) = \frac{1+\alpha+\gamma}{\pi x(1-x)}\sqrt{(x-x_-)(x_+-x)}, \quad x_- < x < x_+
+\end{equation}
+and zero outside this interval.
+
+\textbf{Discussion of Special Cases:}
+
+\textbf{i. $\alpha = \gamma = 0$}
+If both $\alpha$ and $\gamma$ vanish, then $K=1$, and $r=s=0$. Substituting these into the endpoint formula yields:
+\begin{equation}
+    x_{\pm} = \frac{1}{2}\left[ 1 \pm \sqrt{1^2} \right] = \frac{1 \pm 1}{2}.
+\end{equation}
+Therefore, $x_- = 0$ and $x_+ = 1$. The support spans the full interval $[0,1]$. The limiting density simplifies to:
+\begin{equation}
+    n_*(x) = \frac{1}{\pi x(1-x)}\sqrt{(x-0)(1-x)} = \frac{1}{\pi\sqrt{x(1-x)}}.
+\end{equation}
+This is the well-known arcsine distribution. The density diverges at both boundaries due to the hard edges, but there are no logarithmic repulsive walls to push the particles inward.
+
+\textbf{ii. $\alpha > 0$ and $\gamma > 0$}
+If $\alpha$ and $\gamma$ are strictly positive, then $r > 0$ and $s > 0$. 
+From the endpoint conditions, $x_- x_+ = r^2 > 0$. Since both endpoints must be non-negative and $x_- \le x_+$, this implies $x_- > 0$.
+Similarly, $(1-x_-)(1-x_+) = s^2 > 0$. Since $x_+ \ge x_-$, this implies $x_+ < 1$.
+Therefore, the support $[x_-, x_+]$ lies strictly inside $(0,1)$. Physically, the external potential $V(x)$ diverges logarithmically at $x=0$ and $x=1$, acting as infinitely strong repulsive walls that keep the eigenvalues strictly away from the boundaries.
+
+\textbf{iii. $\alpha = 0$ and $\gamma > 0$}
+Here, $r=0$ and $s = \frac{\gamma}{1+\gamma} > 0$. The endpoint formula becomes:
+\begin{equation}
+    x_{\pm} = \frac{1}{2}\left[ 1 - s^2 \pm \sqrt{(1 - s^2)^2} \right] = \frac{1 - s^2 \pm (1-s^2)}{2}.
+\end{equation}
+This yields $x_- = 0$ and $x_+ = 1-s^2$. Since $s > 0$, the right edge stays below 1 ($x_+ < 1$). 
+Near $x=0$, the density behaves as:
+\begin{equation}
+    n_*(x) \approx \frac{1+\gamma}{\pi x(1-x)}\sqrt{x(x_+-x)} \approx \frac{(1+\gamma)\sqrt{x_+}}{\pi} \frac{1}{\sqrt{x}}.
+\end{equation}
+The density diverges as $1/\sqrt{x}$ near the origin. Physically, because $\alpha=0$, the repulsive logarithmic wall at $x=0$ has vanished. The remaining wall at $x=1$ (due to $\gamma>0$) pushes the mutually repelling eigenvalues to the left, causing them to pile up against the hard kinematic boundary at $x=0$, leading to the characteristic inverse square-root divergence of a hard edge.
+
+\textbf{iv. Comparison with the Marčenko-Pastur law}
+The Marčenko-Pastur (Wishart) distribution also exhibits a hard edge at $x=0$, where the density diverges as $1/\sqrt{x}$ (when its parameter $\lambda > 1$). This is exactly similar to the Jacobi ensemble in case (iii) where $\alpha=0$. 
+However, the novel feature of the general Jacobi ensemble is the presence of \textit{two} boundaries. While the Wishart distribution naturally extends to some upper bound $x_+ \le \infty$ determined only by self-repulsion and a quadratic confining potential, the Jacobi ensemble is confined to the finite box $[0,1]$ and can experience active, infinite repulsion from logarithmic walls at both ends. 
+
+
 \end{document}
