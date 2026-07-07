@@ -287,8 +287,45 @@ Near $x=0$, the density behaves as:
 The density diverges as $1/\sqrt{x}$ near the origin. Physically, because $\alpha=0$, the repulsive logarithmic wall at $x=0$ has vanished. The remaining wall at $x=1$ (due to $\gamma>0$) pushes the mutually repelling eigenvalues to the left, causing them to pile up against the hard kinematic boundary at $x=0$, leading to the characteristic inverse square-root divergence of a hard edge.
 
 \textbf{iv. Comparison with the Marčenko-Pastur law}
-The Marčenko-Pastur (Wishart) distribution also exhibits a hard edge at $x=0$, where the density diverges as $1/\sqrt{x}$ (when its parameter $\lambda > 1$). This is exactly similar to the Jacobi ensemble in case (iii) where $\alpha=0$. 
-However, the novel feature of the general Jacobi ensemble is the presence of \textit{two} boundaries. While the Wishart distribution naturally extends to some upper bound $x_+ \le \infty$ determined only by self-repulsion and a quadratic confining potential, the Jacobi ensemble is confined to the finite box $[0,1]$ and can experience active, infinite repulsion from logarithmic walls at both ends. 
+Recall the Marčenko-Pastur law for the spectral density of a Wishart matrix:
+\begin{equation}
+    \rho_{\text{MP}}(x) = \frac{1}{2\pi \sigma^2 \lambda x} \sqrt{(x-x_-)(x_+-x)}, \quad x_- < x < x_+
+\end{equation}
+where $\lambda$ is the rectangularity ratio. 
 
+\textbf{Similarities:} The functional form of the Jacobi density shares the $1/x$ factor and the square root of the bounds $\sqrt{(x-x_-)(x_+-x)}$ with the Marčenko-Pastur law. Furthermore, when $\lambda \geq 1$, the Marčenko-Pastur distribution exhibits a hard edge at $x=0$, where the density diverges as $1/\sqrt{x}$. This is mathematically identical to the hard-edge divergence we found in the Jacobi ensemble in case (iii) where $\alpha=0$.
+
+\textbf{Differences:} The fundamental difference lies in the denominator and the confinement. The Jacobi density contains an additional $(1-x)$ factor in the denominator, reflecting the presence of \textit{two} boundaries. While the Wishart distribution is determined by self-repulsion and a linear/quadratic restoring force (pushing eigenvalues to some finite upper bound $x_+$ with no strict upper limit wall), the Jacobi ensemble is strictly confined to the finite box $[0,1]$ and experiences infinite repulsion from two logarithmic walls at both $x=0$ and $x=1$ (when $\alpha,\gamma > 0$).
+
+\subsection*{Part (f) - Numerical experiment}
+
+To generate the Jacobi random matrices for the real case ($\beta=1$), we use the standard Wishart matrix construction. A matrix from the Jacobi ensemble can be constructed as $J = (A+B)^{-1} A$, where $A = X X^T$ and $B = Y Y^T$, with $X$ being an $N \times M_1$ matrix of standard normal variables and $Y$ an $N \times M_2$ matrix of standard normal variables. The joint eigenvalue distribution for this construction is proportional to:
+\begin{equation}
+    P \propto \prod_{i=1}^{N} x_i^{\frac{M_1 - N - 1}{2}} (1-x_i)^{\frac{M_2 - N - 1}{2}} \prod_{i<j} |x_i-x_j|.
+\end{equation}
+Matching this with our problem's parameterization, $\prod x_i^{N\alpha} (1-x_i)^{N\gamma} \prod |x_i-x_j|$, we identify $\frac{M_1 - N - 1}{2} = N\alpha$ and $\frac{M_2 - N - 1}{2} = N\gamma$. This fixes the dimensions to:
+\begin{align}
+    M_1 &= 2N\alpha + N + 1, \\
+    M_2 &= 2N\gamma + N + 1.
+\end{align}
+(We note that for the given parameters, $M_1$ and $M_2$ evaluate to exact integers). 
+
+We chose a matrix size of $N=100$ and simulated 20 independent realizations to build the histograms. In Figure~\ref{fig:jacobi_histograms}, the empirical histograms are plotted alongside the theoretical limiting densities $n_*(x)$ calculated in Part (e).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{jacobi_histograms.pdf}
+    \caption{Histograms of the eigenvalues of Jacobi random matrices for three sets of $(\alpha, \gamma)$ parameters ($N=100$, 20 realizations), compared with the theoretical limiting macroscopic density (red curves).}
+    \label{fig:jacobi_histograms}
+\end{figure}
+
+\textbf{Discussion of observations:}
+\begin{itemize}
+    \item \textbf{Agreement with the theoretical curve:} For all three parameter sets, the numerically obtained eigenvalue histograms show excellent agreement with the theoretical limiting macroscopic density derived from the saddle-point equation.
+    \item \textbf{$(\alpha, \gamma) = (0, 0)$:} The support spans the full kinematic interval $(0, 1)$, and the density exhibits the expected $1/\sqrt{x(1-x)}$ arcsine divergence at both hard edges, $x=0$ and $x=1$. No external repulsion acts on the particles, so they accumulate at the boundaries due to mutual Coulomb repulsion.
+    \item \textbf{$(\alpha, \gamma) = (1/2, 1/2)$:} The eigenvalues are strongly confined to the bulk of the interval, specifically between $x_- \approx 0.067$ and $x_+ \approx 0.933$. The density vanishes as a square root at the boundaries, forming soft edges. This perfectly illustrates the strong repulsion from the external logarithmic walls $-\frac{1}{2} \ln x$ and $-\frac{1}{2} \ln(1-x)$, which overpower the mutual repulsion and prevent the eigenvalues from reaching 0 or 1.
+    \item \textbf{$(\alpha, \gamma) = (0, 1/2)$:} The left edge is a hard edge at $x=0$ exhibiting a $1/\sqrt{x}$ divergence, because $\alpha=0$ removes the repulsive wall at the origin. However, the right logarithmic wall at $x=1$ (due to $\gamma=1/2$) remains intact, pushing particles to the left and forming a soft edge at $x_+ = 8/9 \approx 0.889$, where the density continuously vanishes.
+    \item \textbf{Finite-size effects:} Several finite-$N$ effects are visible. First, near the divergent hard edges (e.g., at 0 and 1 in the first case), the theoretical macroscopic density reaches infinity, but the numerical histogram naturally saturates to a finite peak due to the finite number of eigenvalues ($N=100$) and the finite binning width. Second, near the soft edges (e.g., in the second and third cases), small histogram tails occasionally spill slightly past the strict macroscopic theoretical bounds $x_-$ and $x_+$.
+\end{itemize}
 
 \end{document}
