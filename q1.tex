@@ -90,4 +90,62 @@ Depending on the parameters $\alpha$ and $\gamma$, the external potential $V(x)$
     \label{fig:potential}
 \end{figure}
 
+\subsection*{Part (b) - Continuum field theory}
+
+We introduce the collective macroscopic coordinate, the empirical eigenvalue density:
+\begin{equation}
+    n(x) = \frac{1}{N} \sum_{i=1}^{N} \delta(x-x_i).
+\end{equation}
+Since the eigenvalues are confined to $(0,1)$, this density is normalized such that $\int_0^1 n(x) dx = 1$.
+
+To transition to a continuum field theory, we express the terms in the Hamiltonian using $n(x)$. For the one-body external potential term, the conversion is exact:
+\begin{equation}
+    N \sum_{i=1}^N V(x_i) = N^2 \int_{0}^{1} n(x) V(x) \, dx.
+\end{equation}
+
+For the two-body interaction term, we approximate the double sum by an integral. We must be careful to omit the $i=j$ self-interaction terms. In the large-$N$ limit, we can write:
+\begin{align}
+    \sum_{i<j} \ln|x_i-x_j| &= \frac{1}{2} \sum_{i \neq j} \ln|x_i-x_j| \nonumber \\
+    &\approx \frac{N^2}{2} \iint_{0}^{1} n(x)n(y) \ln|x-y| \, dx \, dy - O(N \ln N).
+\end{align}
+The $O(N \ln N)$ term originates from the removal of the singular self-interaction (the short-distance cutoff). As instructed, we ignore this self-energy term, as well as the $O(N)$ entropy term (the Jacobian from the change of variables from $x_i$ to $n(x)$), because they are subleading compared to the $O(N^2)$ terms.
+
+Substituting these continuum expressions into the Boltzmann weight, the partition function can be formally written as a path integral over normalized densities:
+\begin{equation}
+    Z_{N,\beta} = C_{N,\beta} \int \mathcal{D}n \, \delta\left(\int_{0}^{1} n(x)dx - 1\right) \exp\left[ -\beta N^2 F_0\{n\} + \text{subleading terms} \right],
+\end{equation}
+where the leading $O(N^2)$ functional, $F_0\{n\}$, represents the macroscopic free energy (energy purely in this zero-temperature limit):
+\begin{equation}
+    F_0\{n\} = \int_{0}^{1} V(x) n(x) \, dx - \frac{1}{2} \iint_{0}^{1} n(x)n(y) \ln|x-y| \, dx \, dy.
+\end{equation}
+
+Inserting the explicit form of the Jacobi external potential, $V(x) = -\alpha \ln x - \gamma \ln(1-x)$, the leading functional is:
+\begin{equation}
+    \boxed{F_0\{n\} = -\int_{0}^{1} \Big( \alpha \ln x + \gamma \ln(1-x) \Big) n(x) \, dx - \frac{1}{2} \iint_{0}^{1} n(x)n(y) \ln|x-y| \, dx \, dy.}
+\end{equation}
+
+\subsection*{Part (c) - Saddle-point equation}
+
+In the large-$N$ limit, the path integral for the partition function is heavily dominated by the density $n(x)$ that minimizes the functional $F_0\{n\}$. This is the saddle-point approximation. 
+
+Because we require the density to be normalized, we introduce a Lagrange multiplier $\kappa$ to enforce the constraint $\int_{0}^{1} n(x) \, dx = 1$. We define a new functional:
+\begin{equation}
+    \tilde{F}_0\{n\} = F_0\{n\} - \kappa \left( \int_{0}^{1} n(x) \, dx - 1 \right).
+\end{equation}
+
+Substituting the explicit form of $F_0\{n\}$:
+\begin{equation}
+    \tilde{F}_0\{n\} = \int_{0}^{1} \Big( -\alpha \ln x - \gamma \ln(1-x) \Big) n(x) \, dx - \frac{1}{2} \iint_{0}^{1} n(x)n(y) \ln|x-y| \, dx \, dy - \kappa \left( \int_{0}^{1} n(x) \, dx - 1 \right).
+\end{equation}
+
+To find the minimum, we take the functional derivative of $\tilde{F}_0$ with respect to $n(x)$ and set it to zero. When differentiating the double integral, the factor of $\frac{1}{2}$ cancels out due to the symmetry of the logarithmic kernel, $\ln|x-y| = \ln|y-x|$. The variation yields:
+\begin{equation}
+    \frac{\delta \tilde{F}_0}{\delta n(x)} = -\alpha \ln x - \gamma \ln(1-x) - \int_{0}^{1} n(y) \ln|x-y| \, dy - \kappa = 0.
+\end{equation}
+
+Rearranging this equation, we obtain the saddle-point equation valid on the support of the density:
+\begin{equation}
+    \boxed{-\alpha \ln x - \gamma \ln(1-x) - \int_{0}^{1} n(y) \ln|x-y| \, dy = \kappa}
+\end{equation}
+
 \end{document}
