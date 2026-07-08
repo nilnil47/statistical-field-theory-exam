@@ -430,6 +430,51 @@ The constraint is given by $\frac{1}{\sqrt{N}}\boldsymbol{\xi}^{\mu}\cdot\boldsy
 
 One might intuitively think that for a sufficiently large $\kappa$ (such as $\kappa=N$), the allowed volume would strictly vanish. However, as you correctly noted, because the Gaussian random vectors $\boldsymbol{\xi}^{\mu}$ are not bounded, the projection $\frac{1}{\sqrt{N}}\boldsymbol{\xi}^{\mu}\cdot\boldsymbol{w}$ can theoretically take arbitrarily large values. Therefore, for any finite $\kappa$, the allowed volume does not strictly become zero, though the probability of survival becomes exponentially small.
 
+\subsection*{e}
 
+Let us define:
+\[
+h_{\mu}(\boldsymbol{w})=\frac{1}{\sqrt{N}}\sum_{i=1}^{N}\xi_{i}^{\mu}w_{i}
+\]
+This is a standard Gaussian variable. A linear combination of independent Gaussian variables results in another Gaussian variable. Let us calculate its mean and variance over the disorder $\boldsymbol{\xi}$.
+
+The mean is:
+\[
+\left\langle \frac{1}{\sqrt{N}}\sum_{i=1}^{N}\xi_{i}^{\mu}w_{i} \right\rangle_{\xi} = 0
+\]
+
+Because the elements $\xi_{i}^{\mu}$ are independent and have a variance of 1, the variance of the sum is:
+\begin{align*}
+\text{Var}\left(h_{\mu}(\boldsymbol{w})\right) & = \frac{1}{N}\sum_{i=1}^{N}w_{i}^{2}\text{Var}\left(\xi_{i}^{\mu}\right)\\
+ & = \frac{1}{N}\sum_{i=1}^{N}w_{i}^{2}
+\end{align*}
+Since $\boldsymbol{w}$ is restricted to the sphere $\boldsymbol{w}^2 = N$, we have $\sum_{i=1}^{N}w_{i}^{2} = N$. Therefore:
+\[
+\text{Var}\left(h_{\mu}(\boldsymbol{w})\right) = \frac{1}{N}(N) = 1
+\]
+Thus, $h_{\mu}(\boldsymbol{w})$ is a standard normal variable, $h_{\mu} \sim \mathcal{N}(0,1)$.
+
+Now let us define:
+\[
+H(\kappa)=\int_{\kappa}^{\infty}\frac{\mathrm{d}t}{\sqrt{2\pi}}\exp\left(-\frac{t^{2}}{2}\right)
+\]
+
+Let us show that $\langle\Theta(h_{\mu}(\boldsymbol{w})-\kappa)\rangle_{\xi}=H(\kappa)$. Even though $h_{\mu}(\boldsymbol{w})$ is a random function that depends on the $N$-dimensional Gaussian random vector $\boldsymbol{\xi}^\mu$, we have shown that we can treat this function exactly as a one-dimensional standard normal random variable. This makes the calculation easy:
+\begin{align*}
+\langle \Theta(h_{\mu}(\boldsymbol{w})-\kappa) \rangle_{\xi} & = \int_{-\infty}^{\infty} \Theta(h_{\mu}-\kappa) \frac{1}{\sqrt{2\pi}} \exp\left(-\frac{h_{\mu}^{2}}{2}\right) \mathrm{d}h_{\mu}
+\end{align*}
+
+Because we are integrating over the scalar value $h_{\mu}$ directly, the Heaviside step function $\Theta(h_{\mu}-\kappa)$ simply restricts the domain where the integrand is non-zero. It equals 1 when $h_{\mu} > \kappa$, and 0 otherwise. This cleanly sets the lower bound of our integral to $\kappa$:
+\[
+\langle \Theta(h_{\mu}(\boldsymbol{w})-\kappa) \rangle_{\xi} = \int_{\kappa}^{\infty} \frac{1}{\sqrt{2\pi}} \exp\left(-\frac{h_{\mu}^{2}}{2}\right) \mathrm{d}h_{\mu} = H(\kappa)
+\]
+as needed.
+
+Finally, we use this to compute the annealed average $\langle Z_{\xi}(\kappa) \rangle_{\xi}$. Because the constraints are independent, the expected value of the product is the product of the expected values:
+\begin{align*}
+\langle Z_{\xi}(\kappa) \rangle_{\xi} & = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \left\langle \prod_{\mu=1}^{M}\Theta(h_{\mu}(\boldsymbol{w})-\kappa) \right\rangle_{\xi} \\
+& = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \prod_{\mu=1}^{M} \left\langle \Theta(h_{\mu}(\boldsymbol{w})-\kappa) \right\rangle_{\xi} \\
+& = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \left[ H(\kappa) \right]^M
+\end{align*}
 
 \end{document}
