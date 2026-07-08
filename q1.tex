@@ -660,4 +660,50 @@ In this case, the saddle-point principle states that we do not need to evaluate 
 \end{equation}
 This drastically simplifies the problem, turning a high-dimensional functional integration into a deterministic optimization problem over the replica overlap parameters $Q_{ab}$.
 
+subsection*{Part (k)}
+
+\textbf{Geometric interpretation of $q$:} \\
+The matrix element $Q_{ab} = \frac{1}{N} \sum_i w_i^a w_i^b$ represents the overlap (or the cosine of the angle) between replica $a$ and replica $b$. By asserting the replica-symmetric ansatz, we assume that all distinct replicas are equivalent and share the exact same overlap $q$.
+\begin{itemize}
+    \item $\boldsymbol{q = 0}$ \textbf{:} This means the replicas are completely uncorrelated. Geometrically, the vectors $w^a$ and $w^b$ are perfectly orthogonal in the high-dimensional space. This corresponds to a highly disordered phase where independent copies of the system do not align.
+    \item $\boldsymbol{q \to 1}$ \textbf{:} This means the replicas are perfectly correlated. Geometrically, the vectors are completely aligned ($w^a = w^b$). This implies the phase space of solutions has shrunk to a single isolated point, meaning the system is completely frozen into a specific state.
+\end{itemize}
+
+\textbf{Evaluating $\Psi_n(q; \kappa)$:} \\
+In part (i), we established that $\Psi_n(Q; \kappa)$ is simply the expected value of the constraint product over the multivariate Gaussian distribution of the variables $h = (h_1, \dots, h_n)$ with covariance matrix $Q$:
+\begin{equation}
+    \Psi_n(Q; \kappa) = \left\langle \prod_{a=1}^n \Theta(h_a - \kappa) \right\rangle_h
+\end{equation}
+
+For the replica-symmetric matrix, we can define the elements as $Q_{ab} = (1-q)\delta_{ab} + q$. To evaluate the expectation value for this specific covariance structure, we introduce the representation:
+\begin{equation}
+    h_a = \sqrt{q}z_0 + \sqrt{1-q}z_a
+\end{equation}
+where $z_0, z_1, \dots, z_n$ are independent standard Gaussian variables ($\mathcal{N}(0,1)$). To validate that this representation is mathematically equivalent to using the original $h$ variables with covariance $Q$, we calculate its mean and covariance:
+\begin{itemize}
+    \item \textbf{Mean:} $\langle h_a \rangle = \sqrt{q}\langle z_0 \rangle + \sqrt{1-q}\langle z_a \rangle = 0$.
+    \item \textbf{Variance (Diagonal, $a=b$):} $\langle h_a^2 \rangle = q \langle z_0^2 \rangle + (1-q) \langle z_a^2 \rangle = q(1) + (1-q)(1) = 1$. This perfectly matches $Q_{aa} = (1-q)(1) + q = 1$.
+    \item \textbf{Covariance (Off-Diagonal, $a \neq b$):} $\langle h_a h_b \rangle = \left\langle (\sqrt{q}z_0 + \sqrt{1-q}z_a)(\sqrt{q}z_0 + \sqrt{1-q}z_b) \right\rangle = q \langle z_0^2 \rangle + 0 = q$. This matches $Q_{ab} = (1-q)(0) + q = q$.
+\end{itemize}
+Because this independent-variable construction yields the exact same mean and covariance matrix, their joint probability distributions are mathematically identical. We can therefore substitute our new variables directly into the expectation value from part (i):
+\begin{equation}
+    \Psi_n(q; \kappa) = \left\langle \prod_{a=1}^n \Theta(\sqrt{q}z_0 + \sqrt{1-q}z_a - \kappa) \right\rangle_{z_0, z_1, \dots, z_n}
+\end{equation}
+
+Because the variables $z_0, z_1, \dots, z_n$ are completely independent, we can isolate the integration over the shared variable $z_0$ on the outside, and evaluate the independent expected values over each $z_a$ on the inside:
+\begin{equation}
+    \Psi_n(q; \kappa) = \int_{-\infty}^\infty \frac{dz_0}{\sqrt{2\pi}} e^{-z_0^2/2} \prod_{a=1}^n \left\langle \Theta(\sqrt{q}z_0 + \sqrt{1-q}z_a - \kappa) \right\rangle_{z_a}
+\end{equation}
+
+For each inner expectation, the step function is 1 only when $\sqrt{q}z_0 + \sqrt{1-q}z_a \geq \kappa$. By algebraically isolating $z_a$, this condition becomes $z_a \geq \frac{\kappa - \sqrt{q}z_0}{\sqrt{1-q}}$. The expected value over the standard Gaussian $z_a$ is simply the probability of satisfying this condition (the probability mass above this threshold):
+\begin{equation}
+    \left\langle \Theta(\sqrt{q}z_0 + \sqrt{1-q}z_a - \kappa) \right\rangle_{z_a} = \int_{\frac{\kappa - \sqrt{q}z_0}{\sqrt{1-q}}}^\infty \frac{dz_a}{\sqrt{2\pi}} e^{-z_a^2/2} \equiv H\left( \frac{\kappa - \sqrt{q}z_0}{\sqrt{1-q}} \right)
+\end{equation}
+
+Substituting this result back into the outer integral over $z_0$ (which we now denote simply as $z$), and recognizing that the product of $n$ identical terms gives the $n$-th power, we arrive exactly at the desired final result:
+\begin{equation}
+    \Psi_n(q; \kappa) = \int_{-\infty}^\infty \frac{dz}{\sqrt{2\pi}} \exp\left(-\frac{z^2}{2}\right) \left[ H\left( \frac{\kappa - \sqrt{q}z}{\sqrt{1-q}} \right) \right]^n
+\end{equation}
+
+
 \end{document}
