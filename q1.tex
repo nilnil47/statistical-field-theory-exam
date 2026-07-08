@@ -608,4 +608,50 @@ Since all $M$ constraints are drawn from the identical distribution, this produc
 [\Psi_{n}(Q;\kappa)]^{M} = [\Psi_{n}(Q;\kappa)]^{\alpha N} = \exp\left[\alpha N \ln \Psi_{n}(Q;\kappa)\right]
 \]
 
+\subsection*{Part (j)}
+
+We want to use collective coordinate to calculate the replicated partition function.
+\begin{equation}
+    \langle Z_\xi(\kappa)^n \rangle_\xi = \int \left( \prod_{a=1}^n d^N w^a \, \delta(|w^a|^2 - N) \right) \langle \prod_{\mu=1}^M \prod_{a=1}^n \Theta(h_\mu^a - \kappa) \rangle_\xi
+\end{equation}
+
+We want to transition from the microscopic degrees of freedom (the coordinates $w_i^a$) to the macroscopic collective coordinates (the overlap matrix $Q_{ab}$). To do this, we insert the following identity into the integral for every pair of replicas $a \neq b$:
+\begin{equation}
+    1 = \int dQ_{ab} \, \delta\left(N Q_{ab} - \sum_{i=1}^N w_i^a w_i^b\right)
+\end{equation}
+By inserting these Dirac delta functions, we explicitly constrain the elements of the macroscopic overlap matrix $Q$ to be exactly equal to the inner products of the microscopic replica vectors. Note that for the diagonal terms, $Q_{aa} = 1$ is already strictly enforced by the spherical constraint $\delta(|w^a|^2 - N)$.
+
+Once this substitution is made, the disorder-averaged constraint term $\langle \prod \Theta \dots \rangle_\xi$ depends \textit{only} on the macroscopic matrix $Q$, and not on the specific orientations of $w$. Using the result from part (i), we can pull this factor out of the $w$-integral:
+\begin{equation}
+    \langle Z_\xi(\kappa)^n \rangle_\xi = \int dQ \, [\Psi_n(Q; \kappa)]^{\alpha N} \int \left( \prod_{a=1}^n d^N w^a \right) \prod_{a,b} \delta\left(N Q_{ab} - \sum_{i=1}^N w_i^a w_i^b\right)
+\end{equation}
+We can rewrite the term derived in part (i) as an exponential: $[\Psi_n(Q; \kappa)]^{\alpha N} = \exp[\alpha N \ln \Psi_n(Q; \kappa)]$.
+
+The remaining integral over $w$ represents the geometric volume of the space of $n$ vectors in $\mathbb{R}^N$ that share the exact Gram matrix $N Q$. For $N \gg n$, it is a standard result in random matrix theory (related to the volume of the Stiefel manifold) that this volume scales asymptotically as:
+\begin{equation}
+    \int \left( \prod_{a=1}^n d^N w^a \right) \prod_{a,b} \delta\left(N Q_{ab} - \sum_{i=1}^N w_i^a w_i^b\right) \propto (\det Q)^{N/2} = \exp\left[ N \left( \frac{1}{2} \ln \det Q \right) \right]
+\end{equation}
+
+Combining these two exponential factors, the replicated partition function takes the schematic form:
+\begin{equation}
+    \langle Z_\xi(\kappa)^n \rangle_\xi \sim \int dQ \exp[N S_n(Q)]
+\end{equation}
+where the $Q$-dependent part of the effective action is:
+\begin{equation}
+    S_n(Q) = \frac{1}{2} \ln \det Q + \alpha \ln \Psi_n(Q; \kappa) + \text{constants}
+\end{equation}
+
+\textbf{Origin of the two terms:}
+\begin{itemize}
+    \item \textbf{$\frac{1}{2} \ln \det Q$ (The Entropic Term):} This term originates strictly from the phase-space volume (the Jacobian) of changing variables from $w_i^a$ to $Q_{ab}$. It represents the entropy, counting how many microscopic vector configurations yield the same macroscopic overlap matrix $Q$.
+    \item \textbf{$\alpha \ln \Psi_n(Q; \kappa)$ (The Energetic/Constraint Term):} This term originates from the disorder average over the M constraints. It represents the probability that a given macroscopic overlap state $Q$ successfully satisfies all $\alpha N$ random half-space inequalities.
+\end{itemize}
+
+\textbf{The Saddle-Point Principle:} \\
+
+In this case, the saddle-point principle states that we do not need to evaluate the complicated integral over all possible matrices $Q$. Instead, the physical system will deterministically settle into the specific macroscopic state $Q^*$ that maximizes the action. We can find this state by setting the variation of the action to zero:
+\begin{equation}
+    \frac{\partial S_n(Q)}{\partial Q_{ab}} = 0
+\end{equation}
+
 \end{document}
