@@ -532,4 +532,26 @@ This quantity is called the \textbf{annealed entropy} because it is calculated b
 
 It is not necessarily equal to the \textbf{typical (or quenched) entropy}, defined as $N^{-1}\langle \ln Z_{\xi}(\kappa) \rangle_{\xi}$, where the average is taken \textit{after} the logarithm. Due to Jensen's inequality for the concave logarithm function, we generally have $\ln\langle Z \rangle \ge \langle \ln Z \rangle$. We already observed this exact phenomenon in the 2D warm-up (section c), where the annealed entropy $\ln(\pi/4) \approx -0.24$ was strictly greater than the quenched entropy $\ln(\pi/2)-1 \approx -0.55$. To compute the true typical entropy in high dimensions, the replica trick is required.
 
+\subsection*{Part (g)}
+
+The replica identity is a mathematical trick used to compute the quenched average of the logarithm of the partition function:
+\[
+\langle \ln Z_{\xi}(\kappa) \rangle_{\xi} = \lim_{n\rightarrow0}\frac{\langle Z_{\xi}(\kappa)^{n} \rangle_{\xi}-1}{n}
+\]
+To use this, we write the $n$-th power of the partition function, $Z_{\xi}(\kappa)^n$, by introducing $n$ independent copies (replicas) of the system, denoted by the variables $\boldsymbol{w}^1, \dots, \boldsymbol{w}^n$:
+\begin{align*}
+Z_{\xi}(\kappa)^{n} & = \prod_{a=1}^{n} \left[ \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w^{a}\,\delta\left((\boldsymbol{w}^{a})^{2}-N\right)\prod_{\mu=1}^{M}\Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right] \\
+& = \int_{\mathbb{R}^{nN}} \left( \prod_{a=1}^{n} \mathrm{d}^{N}w^{a}\,\delta\left((\boldsymbol{w}^{a})^{2}-N\right) \right) \prod_{\mu=1}^{M} \left( \prod_{a=1}^{n} \Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right)
+\end{align*}
+
+Before the disorder average, the replicas are completely decoupled; the integral factorizes nicely into $n$ independent integrations over the spheres. The volume part is exactly the same for each replica because the geometric shape of the system (the $N$-dimensional sphere) before the constraints does not change between different replicas.
+
+However, when we take the disorder average $\langle Z_{\xi}(\kappa)^n \rangle_{\xi}$, we must average over the random vectors $\boldsymbol{\xi}^\mu$. Because the variables $\boldsymbol{w}^a$ from different replicas are evaluated using the exact same random constraints $h_\mu$, the average must be located \textit{outside} of the multiplicity (the product over the replicas):
+\[
+\left\langle \prod_{a=1}^{n} \Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right\rangle_{\xi} \neq \prod_{a=1}^{n} \left\langle \Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right\rangle_{\xi}
+\]
+This non-factorization upon averaging over the shared disorder $\boldsymbol{\xi}$ is what fundamentally couples the replicas together.
+
+
+
 \end{document}
