@@ -552,6 +552,35 @@ However, when we take the disorder average $\langle Z_{\xi}(\kappa)^n \rangle_{\
 \]
 This non-factorization upon averaging over the shared disorder $\boldsymbol{\xi}$ is what fundamentally couples the replicas together.
 
+\subsection*{h}
+
+For one constraint $\mu$, let us define the variables for each replica $a$:
+\[
+h_{\mu}^{a}=\frac{1}{\sqrt{N}}\sum_{i=1}^{N}\xi_{i}^{\mu}w_{i}^{a}, \quad a=1,\dots,n
+\]
+To show that $(h_{\mu}^{1}, \dots, h_{\mu}^{n})$ is a multivariate Gaussian, we rely on the property that any linear combination of its components is also Gaussian. Any linear combination $\sum_{a} c_a h_\mu^a$ is simply a linear combination of the underlying independent standard normal variables $\xi_i^\mu$. Therefore, the joint distribution is indeed a centered multivariate Gaussian.
+
+Let us compute its covariance matrix $Q_{ab} = \langle h_{\mu}^{a}h_{\mu}^{b} \rangle_{\xi}$:
+\begin{align*}
+Q_{ab} & = \left\langle \left( \frac{1}{\sqrt{N}}\sum_{i=1}^{N}\xi_{i}^{\mu}w_{i}^{a} \right) \left( \frac{1}{\sqrt{N}}\sum_{j=1}^{N}\xi_{j}^{\mu}w_{j}^{b} \right) \right\rangle_{\xi} \\
+& = \frac{1}{N}\sum_{i=1}^{N}\sum_{j=1}^{N}w_{i}^{a}w_{j}^{b}\left\langle \xi_{i}^{\mu}\xi_{j}^{\mu} \right\rangle_{\xi}
+\end{align*}
+Since the components of $\boldsymbol{\xi}^{\mu}$ are independent standard Gaussian variables, their covariance is $\langle \xi_{i}^{\mu}\xi_{j}^{\mu} \rangle_{\xi} = \delta_{ij}$. Applying this collapses the double sum:
+\begin{align*}
+Q_{ab} & = \frac{1}{N}\sum_{i=1}^{N}\sum_{j=1}^{N}w_{i}^{a}w_{j}^{b}\delta_{ij} \\
+& = \frac{1}{N}\sum_{i=1}^{N}w_{i}^{a}w_{i}^{b}
+\end{align*}
+
+For the diagonal elements ($a=b$), we have:
+\[
+Q_{aa} = \frac{1}{N}\sum_{i=1}^{N}w_{i}^{a}w_{i}^{a} = \frac{(\boldsymbol{w}^{a})^2}{N}
+\]
+Because of the spherical constraint $(\boldsymbol{w}^a)^2 = N$ for every replica, we immediately get $Q_{aa} = 1$.
+
+Finally, knowing that the vector is a centered multivariate Gaussian ($\boldsymbol{\mu} = 0$) with covariance matrix $\Sigma = Q$, we can directly substitute these into the standard probability density function formula for a multivariate Gaussian, $f(\boldsymbol{x}) = \frac{1}{(2\pi)^{n/2}\sqrt{\det\Sigma}} \exp\left(-\frac{1}{2}\boldsymbol{x}^T \Sigma^{-1} \boldsymbol{x}\right)$:
+\[
+p_{Q}(h_{1},\dots,h_{n}) = \frac{1}{(2\pi)^{n/2}\sqrt{\det Q}}\exp\left[-\frac{1}{2}\sum_{a,b=1}^{n}h_{a}(Q^{-1})_{ab}h_{b}\right]
+\]
 
 
 \end{document}
