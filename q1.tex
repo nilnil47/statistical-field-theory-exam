@@ -329,4 +329,52 @@ The condition $\frac{1}{\sqrt{2}}\xi^1 \cdot w > 0$ restricts $w$ to a half-plan
     L(\delta) = \pi - \delta
 \end{equation}
 
+\subsection*{Part (b)}
+
+Let's show that 
+\[
+\mathrm{d}^{2}w\delta\left(\boldsymbol{w}^{2}-2\right)=\frac{1}{2}\mathrm{~d}\theta
+\]
+
+We will demonstrate this using the transformation properties of the Dirac delta function as we saw at the beginning of the course. 
+
+First, let's write the integration measure in polar coordinates and treat the vector $\boldsymbol{w}$ as $\begin{pmatrix}x\\ y\end{pmatrix}$. We have $\mathrm{d}^2w = r\,\mathrm{d}r\,\mathrm{d}\theta$ and $\boldsymbol{w}^2 = r^2$. Substituting these into the expression gives:
+\[
+\mathrm{d}^{2}w\delta\left(\boldsymbol{w}^{2}-2\right) = \delta\left(r^{2}-2\right)r\,\mathrm{d}r\,\mathrm{d}\theta
+\]
+
+Now, let's use the identity of the delta function for composite functions:
+\[
+\delta(f(r))=\sum_{i}\frac{1}{\left|f^{\prime}\left(r_{i}\right)\right|}\delta\left(r-r_{i}\right)
+\]
+
+Here, our function is $f(r) = r^2 - 2$, which implies $f'(r) = 2r$. The roots are $r_{1,2} = \pm\sqrt{2}$. Applying the identity yields:
+\[
+\delta\left(r^{2}-2\right) = \frac{1}{2\sqrt{2}}\left[\delta\left(r-\sqrt{2}\right)+\delta\left(r+\sqrt{2}\right)\right]
+\]
+
+Integrating out the radial degree of freedom $r$ (from $0$ to $\infty$) will give:
+\begin{align*}
+\int_{0}^{\infty}\delta\left(r^{2}-2\right)r\,\mathrm{d}r\,\mathrm{d}\theta 
+&= \int_{0}^{\infty}\frac{1}{2\sqrt{2}}\left[\delta\left(r-\sqrt{2}\right)+\delta\left(r+\sqrt{2}\right)\right]r\,\mathrm{d}r\,\mathrm{d}\theta \\
+&= \frac{1}{2\sqrt{2}}\left(\sqrt{2}\right)\mathrm{d}\theta \\
+&= \frac{1}{2}\mathrm{d}\theta
+\end{align*}
+
+Notice that because the integral is from $0$ to $\infty$, the root at $-\sqrt{2}$ falls outside the domain of integration, so the term $\delta\left(r+\sqrt{2}\right)$ does not contribute. 
+
+Therefore, we can substitute this measure back into the original calculation for the integral and see that:
+\begin{align*}
+Z_{\xi}(0) &= \int_{\mathbb{R}^{2}}\mathrm{d}^{2}w\,\delta\left(\boldsymbol{w}^{2}-2\right)\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{1}\cdot\boldsymbol{w}\right)\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{2}\cdot\boldsymbol{w}\right) \\
+&= \frac{1}{2}\int_{0}^{2\pi} \mathrm{d}\theta\,\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{1}\cdot\boldsymbol{w}\right)\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{2}\cdot\boldsymbol{w}\right)
+\end{align*}
+
+The contribution to this integral will only come from the angular regions where both $\Theta$ functions are equal to 1. As established, this is exactly going to be the allowed arc of length $\pi-\delta$ from section (a). 
+
+Therefore, evaluating the integral over the valid angular domain, we get:
+\[
+Z_{\xi}(0)=\frac{1}{2}(\pi-\delta)
+\]
+
+
 \end{document}
