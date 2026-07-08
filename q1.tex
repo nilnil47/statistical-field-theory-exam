@@ -552,7 +552,7 @@ However, when we take the disorder average $\langle Z_{\xi}(\kappa)^n \rangle_{\
 \]
 This non-factorization upon averaging over the shared disorder $\boldsymbol{\xi}$ is what fundamentally couples the replicas together.
 
-\subsection*{h}
+\subsection*{Part (h)}
 
 For one constraint $\mu$, let us define the variables for each replica $a$:
 \[
@@ -582,5 +582,30 @@ Finally, knowing that the vector is a centered multivariate Gaussian ($\boldsymb
 p_{Q}(h_{1},\dots,h_{n}) = \frac{1}{(2\pi)^{n/2}\sqrt{\det Q}}\exp\left[-\frac{1}{2}\sum_{a,b=1}^{n}h_{a}(Q^{-1})_{ab}h_{b}\right]
 \]
 
+\subsection*{Part (i)}
+
+To find the probability that a single random constraint $\mu$ is satisfied by all $n$ replicas simultaneously, we must evaluate the expectation value of the product of the step functions over the specific disorder realization $\boldsymbol{\xi}^\mu$:
+\[
+\left\langle \prod_{a=1}^{n}\Theta(h_{\mu}^{a}-\kappa) \right\rangle_{\xi}
+\]
+Instead of calculating a massive $N$-dimensional integral over $\boldsymbol{\xi}^\mu$, we can integrate over the joint probability density $p_Q(h_1, \dots, h_n)$ of the effective variables $h_a$, which we derived in section (h). 
+
+The step functions $\Theta(h_a - \kappa)$ act as bounds filters that strictly limit the integration window for each variable to the range $[\kappa, \infty)$. Therefore, the expected value becomes exactly the integral of the joint density over this domain:
+\begin{align*}
+\Psi_{n}(Q;\kappa) & = \int_{-\infty}^{\infty}\mathrm{d}h_{1}\cdots\int_{-\infty}^{\infty}\mathrm{d}h_{n} \, p_{Q}(h_{1},\dots,h_{n}) \prod_{a=1}^{n}\Theta(h_{a}-\kappa) \\
+& = \int_{\kappa}^{\infty}\mathrm{d}h_{1}\cdots\int_{\kappa}^{\infty}\mathrm{d}h_{n} \, \frac{1}{(2\pi)^{n/2}\sqrt{\det Q}}\exp\left[-\frac{1}{2}\sum_{a,b=1}^{n}h_{a}(Q^{-1})_{ab}h_{b}\right]
+\end{align*}
+This establishes the expression for $\Psi_n(Q; \kappa)$, effectively absorbing the disorder average over $\boldsymbol{\xi}^\mu$ into the covariance matrix $Q$.
+
+Now, we consider the full system with $M = \alpha N$ constraints. The random vectors $\boldsymbol{\xi}^1, \dots, \boldsymbol{\xi}^M$ are completely independent of each other. While the replicas are strongly coupled \textit{within} a single constraint $\mu$ (as captured by the off-diagonal terms of $Q$ inside $\Psi_n$), there is zero correlation \textit{between} different constraints. 
+
+Because the constraints are statistically independent, the expected value of the product over $\mu$ factorizes precisely into the product of the expected values:
+\[
+\left\langle \prod_{\mu=1}^{M} \left( \prod_{a=1}^{n} \Theta(h_{\mu}^{a}-\kappa) \right) \right\rangle_{\xi} = \prod_{\mu=1}^{M} \left\langle \prod_{a=1}^{n} \Theta(h_{\mu}^{a}-\kappa) \right\rangle_{\xi} = \prod_{\mu=1}^{M} \Psi_{n}(Q;\kappa)
+\]
+Since all $M$ constraints are drawn from the identical distribution, this product is simply $[\Psi_n(Q; \kappa)]^M$. Using the relation $M = \alpha N$, we can write this in an exponential form:
+\[
+[\Psi_{n}(Q;\kappa)]^{M} = [\Psi_{n}(Q;\kappa)]^{\alpha N} = \exp\left[\alpha N \ln \Psi_{n}(Q;\kappa)\right]
+\]
 
 \end{document}
