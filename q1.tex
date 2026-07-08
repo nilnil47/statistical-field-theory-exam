@@ -50,16 +50,16 @@ To interpret this as a physical system in thermal equilibrium, we can express th
 
 By factoring out $-\beta$, we can define the effective energy (or Hamiltonian) of the system:
 \begin{equation}
-    H(x_1, \dots, x_N) = N \sum_{i=1}^N V(x_i) - \sum_{i<j} \ln|x_i-x_j|,
+    \boxed{H(x_1, \dots, x_N) = N \sum_{i=1}^N V(x_i) - \sum_{i<j} \ln|x_i-x_j|,}
 \end{equation}
 where $V(x)$ is identified as the external potential:
 \begin{equation}
-    V(x) = -\alpha \ln x - \gamma \ln(1-x).
+    \boxed{V(x) = -\alpha \ln x - \gamma \ln(1-x).}
 \end{equation}
 
 The normalization constant $Z_{N,\beta}$ is the partition function, obtained by integrating over all possible coordinates of the particles:
 \begin{equation}
-    Z_{N,\beta} = \int_{0}^{1} \cdots \int_{0}^{1} \exp\left(-\beta H(x_1,\dots,x_N)\right) \, dx_1 \cdots dx_N.
+    \boxed{Z_{N,\beta} = \int_{0}^{1} \cdots \int_{0}^{1} \exp\left(-\beta H(x_1,\dots,x_N)\right) \, dx_1 \cdots dx_N.}
 \end{equation}
 
 \textbf{Physical Interpretation:}
@@ -185,8 +185,8 @@ Now, we substitute the evaluated integral $I$ back into the differentiated saddl
 
 For this equation to hold true for all $x$ within the support interval $(x_-, x_+)$, the numerators for both the $\frac{1}{x}$ and $\frac{1}{1-x}$ terms must independently vanish. This immediately gives:
 \begin{align}
-    K\sqrt{x_-x_+} &= \alpha, \label{eq:cond1} \\
-    K\sqrt{(1-x_-)(1-x_+)} &= \gamma. \label{eq:cond2}
+    \boxed{K\sqrt{x_-x_+} = \alpha,} \label{eq:cond1} \\
+    \boxed{K\sqrt{(1-x_-)(1-x_+} = \gamma.} \label{eq:cond2}
 \end{align}
 
 Finally, to find $K$, we enforce the normalization condition $\int_{x_-}^{x_+} n_*(y) \, dy = 1$. 
@@ -201,7 +201,7 @@ Substituting the relations we just found ($\sqrt{x_-x_+} = \alpha/K$ and $\sqrt{
 \begin{align}
     1 &= K \left( 1 - \frac{\alpha}{K} - \frac{\gamma}{K} \right) \nonumber \\
     1 &= K - \alpha - \gamma \nonumber \\
-    K &= 1 + \alpha + \gamma.
+    \boxed{K = 1 + \alpha + \gamma.}
 \end{align}
 
 This completes the proof that the saddle-point equation and normalization condition imply the requested relations for $K$, $\alpha$, and $\gamma$.
@@ -236,12 +236,12 @@ Multiplying through by $x_-$ yields a quadratic equation:
 \end{equation}
 Because the sum and product equations are perfectly symmetric with respect to $x_+$ and $x_-$, $x_+$ satisfies the exact same quadratic equation. The two roots of this equation naturally correspond to $x_-$ (the smaller root) and $x_+$ (the larger root). Applying the quadratic formula:
 \begin{equation}
-    x_{\pm} = \frac{1}{2}\left[ 1 + r^2 - s^2 \pm \sqrt{(1 + r^2 - s^2)^2 - 4r^2} \right].
+    \boxed{x_{\pm} = \frac{1}{2}\left[ 1 + r^2 - s^2 \pm \sqrt{(1 + r^2 - s^2)^2 - 4r^2} \right].}
 \end{equation}
 
 Substituting $K = 1+\alpha+\gamma$, we conclude that the limiting spectral density is:
 \begin{equation}
-    n_*(x) = \frac{1+\alpha+\gamma}{\pi x(1-x)}\sqrt{(x-x_-)(x_+-x)}, \quad x_- < x < x_+
+    \boxed{n_*(x) = \frac{1+\alpha+\gamma}{\pi x(1-x)}\sqrt{(x-x_-)(x_+-x)}, \quad x_- < x < x_+}
 \end{equation}
 and zero outside this interval.
 
@@ -254,7 +254,7 @@ If both $\alpha$ and $\gamma$ vanish, then $K=1$, and $r=s=0$. Substituting thes
 \end{equation}
 Therefore, $x_- = 0$ and $x_+ = 1$. The support spans the full interval $[0,1]$. The limiting density simplifies to:
 \begin{equation}
-    n_*(x) = \frac{1}{\pi x(1-x)}\sqrt{(x-0)(1-x)} = \frac{1}{\pi\sqrt{x(1-x)}}.
+    \boxed{n_*(x) = \frac{1}{\pi x(1-x)}\sqrt{(x-0)(1-x)} = \frac{1}{\pi\sqrt{x(1-x)}}.}
 \end{equation}
 This is the well-known arcsine distribution. The density diverges at both boundaries due to the hard edges, but there are no logarithmic repulsive walls to push the particles inward.
 
@@ -272,7 +272,7 @@ Here, $r=0$ and $s = \frac{\gamma}{1+\gamma} > 0$. The endpoint formula becomes:
 This yields $x_- = 0$ and $x_+ = 1-s^2$. Since $s > 0$, the right edge stays below 1 ($x_+ < 1$). 
 Near $x=0$, the density behaves as:
 \begin{equation}
-    n_*(x) \approx \frac{1+\gamma}{\pi x(1-x)}\sqrt{x(x_+-x)} \approx \frac{(1+\gamma)\sqrt{x_+}}{\pi} \frac{1}{\sqrt{x}}.
+    \boxed{n_*(x) \approx \frac{1+\gamma}{\pi x(1-x)}\sqrt{x(x_+-x)} \approx \frac{(1+\gamma)\sqrt{x_+}}{\pi} \frac{1}{\sqrt{x}}.}
 \end{equation}
 The density diverges as $1/\sqrt{x}$ near the origin. Physically, because $\alpha=0$, the repulsive logarithmic wall at $x=0$ has vanished. The remaining wall at $x=1$ (due to $\gamma>0$) pushes the mutually repelling eigenvalues to the left, causing them to pile up against the hard kinematic boundary at $x=0$, leading to the characteristic inverse square-root divergence of a hard edge.
 
@@ -611,11 +611,11 @@ Since all $M$ constraints are drawn from the identical distribution, this produc
 \boxed{[\Psi_{n}(Q;\kappa)]^{M} = [\Psi_{n}(Q;\kappa)]^{\alpha N} = \exp\left[\alpha N \ln \Psi_{n}(Q;\kappa)\right]}
 \end{equation}
 
-\subsection*{Part (j)}
+\subsection*{Part (j) - Collective coordinates and the effective replicated action}
 
-We want to use collective coordinate to calculate the replicated partition function.
+We want to use collective coordinate to calculate the replicated partition function:
 \begin{equation}
-    \langle Z_\xi(\kappa)^n \rangle_\xi = \int \left( \prod_{a=1}^n d^N w^a \, \delta(|w^a|^2 - N) \right) \langle \prod_{\mu=1}^M \prod_{a=1}^n \Theta(h_\mu^a - \kappa) \rangle_\xi
+    \langle Z_\xi(\kappa)^n \rangle_\xi = \int \left( \prod_{a=1}^n d^N w^a \, \delta(|w^a|^2 - N) \right) \left\langle \prod_{\mu=1}^M \prod_{a=1}^n \Theta(h_\mu^a - \kappa) \right\rangle_\xi
 \end{equation}
 
 We want to transition from the microscopic degrees of freedom (the coordinates $w_i^a$) to the macroscopic collective coordinates (the overlap matrix $Q_{ab}$). To do this, we insert the following identity into the integral for every pair of replicas $a \neq b$:
@@ -641,7 +641,7 @@ Combining these two exponential factors, the replicated partition function takes
 \end{equation}
 where the $Q$-dependent part of the effective action is:
 \begin{equation}
-    S_n(Q) = \frac{1}{2} \ln \det Q + \alpha \ln \Psi_n(Q; \kappa) + \text{constants}
+    \boxed{S_n(Q) = \frac{1}{2} \ln \det Q + \alpha \ln \Psi_n(Q; \kappa) + \text{constants}}
 \end{equation}
 
 \textbf{Origin of the two terms:}
@@ -657,13 +657,12 @@ In this case, the saddle-point principle states that we do not need to evaluate 
     \frac{\partial S_n(Q)}{\partial Q_{ab}} = 0
 \end{equation}
 
-
 \begin{equation}
-    \frac{1}{2} (Q^{-1})_{ab} + \alpha \frac{\partial \ln \Psi_n(Q; \kappa)}{\partial Q_{ab}} = 0 \quad \text{for } a \neq b
+    \boxed{\frac{1}{2} (Q^{-1})_{ab} + \alpha \frac{\partial \ln \Psi_n(Q; \kappa)}{\partial Q_{ab}} = 0 \quad \text{for } a \neq b}
 \end{equation}
 This drastically simplifies the problem, turning a high-dimensional functional integration into a deterministic optimization problem over the replica overlap parameters $Q_{ab}$.
 
-subsection*{Part (k)}
+\subsection*{Part (k) - Replica symmetry ansatz and reduction of the survival function}
 
 \textbf{Geometric interpretation of $q$:} \\
 The matrix element $Q_{ab} = \frac{1}{N} \sum_i w_i^a w_i^b$ represents the overlap (or the cosine of the angle) between replica $a$ and replica $b$. By asserting the replica-symmetric ansatz, we assume that all distinct replicas are equivalent and share the exact same overlap $q$.
@@ -705,10 +704,10 @@ For each inner expectation, the step function is 1 only when $\sqrt{q}z_0 + \sqr
 
 Substituting this result back into the outer integral over $z_0$ (which we now denote simply as $z$), and recognizing that the product of $n$ identical terms gives the $n$-th power, we arrive exactly at the desired final result:
 \begin{equation}
-    \Psi_n(q; \kappa) = \int_{-\infty}^\infty \frac{dz}{\sqrt{2\pi}} \exp\left(-\frac{z^2}{2}\right) \left[ H\left( \frac{\kappa - \sqrt{q}z}{\sqrt{1-q}} \right) \right]^n
+    \boxed{\Psi_n(q; \kappa) = \int_{-\infty}^\infty \frac{dz}{\sqrt{2\pi}} \exp\left(-\frac{z^2}{2}\right) \left[ H\left( \frac{\kappa - \sqrt{q}z}{\sqrt{1-q}} \right) \right]^n}
 \end{equation}
 
-\subsection*{Part (l)}
+\subsection*{Part (l) - Thermodynamic limit, replica limit, and open questions}
 In summary, we computed the exact volume for $N=2$, demonstrating that the annealed and quenched averages fundamentally differ. For general $N$, we calculated the annealed entropy exactly in the thermodynamic limit using Stirling's approximation. To access the true quenched entropy, we set up the replica trick, observing that disorder averaging induces an effective interaction between previously independent replicas. We formalized this coupling by introducing the overlap matrix $Q_{ab}$ as a macroscopic collective coordinate, which reduced the complex microscopic integration to a saddle-point evaluation of an effective action $S_n(Q)$. 
 
 Finally, we applied a replica-symmetric ansatz to dramatically simplify the interaction term, and got the simpler action $S_{n}(q)$. To extract the solution for the action from part (k), we can use the saddle-point approximation. 
