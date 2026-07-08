@@ -418,6 +418,18 @@ As expected by Jensen's inequality for the concave logarithm function, we have:
 \ln \langle Z_{\xi}(0)\rangle_{\xi} > \langle \ln Z_{\xi}(0)\rangle_{\xi}
 \]
 
+\subsection*{Part (d)}
+
+Geometrically, $Z_{\xi}(\kappa)$ represents the surface volume of an $N$-dimensional hypersphere of radius $\sqrt{N}$ that remains after applying $M$ random half-space constraints. Each constraint $\mu$ is defined by a hyperplane perpendicular to the random normal vector $\boldsymbol{\xi}^{\mu}$. The parameter $\kappa$ dictates the margin, which is proportional to the distance of these hyperplanes from the origin. The intersection of all these allowed half-spaces on the sphere forms a random spherical polytope, and $Z_{\xi}(\kappa)$ is exactly the volume of this polytope.
+
+\textbf{Effect of increasing $\alpha$:} 
+Since the number of constraints is $M = \alpha N$, increasing $\alpha$ linearly increases the number of random hyperplanes cutting the sphere. Applying more constraints means restricting the allowed region further. Thus, increasing $\alpha$ decreases the allowed volume $Z_{\xi}(\kappa)$, making the spherical polytope smaller (and the corresponding feasibility problem harder to satisfy).
+
+\textbf{Effect of increasing $\kappa$:} 
+The constraint is given by $\frac{1}{\sqrt{N}}\boldsymbol{\xi}^{\mu}\cdot\boldsymbol{w} > \kappa$. Increasing $\kappa$ pushes the bounding hyperplanes further away from the origin in the direction of the normal vectors $\boldsymbol{\xi}^{\mu}$, which shrinks the allowed half-spaces. Consequently, increasing $\kappa$ also strictly decreases the volume $Z_{\xi}(\kappa)$. 
+
+One might intuitively think that for a sufficiently large $\kappa$ (such as $\kappa=N$), the allowed volume would strictly vanish. However, as you correctly noted, because the Gaussian random vectors $\boldsymbol{\xi}^{\mu}$ are not bounded, the projection $\frac{1}{\sqrt{N}}\boldsymbol{\xi}^{\mu}\cdot\boldsymbol{w}$ can theoretically take arbitrarily large values. Therefore, for any finite $\kappa$, the allowed volume does not strictly become zero, though the probability of survival becomes exponentially small.
+
 
 
 \end{document}
