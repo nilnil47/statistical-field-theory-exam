@@ -319,106 +319,109 @@ We chose a matrix size of $N=100$ and simulated 20 independent realizations to b
 \end{itemize}
 
 \pagebreak
-\large \textbf{Question 2: The Jacobi Ensemble}
-\textbf{(a) Parameterization and Intersection}
+\begin{center}
+    \Large \textbf{Question 2: Perceptron Capacity and Gardner Volume}
+\end{center}
+
+\subsection*{Part (a) - Parameterization and intersection}
 
 We parameterize the circle of radius $\sqrt{2}$ in $\mathbb{R}^2$ using the polar angle $\theta \in [0, 2\pi)$ as $w = \sqrt{2}(\cos \theta, \sin \theta)$. Let $\phi_1$ and $\phi_2$ denote the polar angles corresponding to the directions of the vectors $\xi^1$ and $\xi^2$ respectively. 
 
 The condition $\frac{1}{\sqrt{2}}\xi^1 \cdot w > 0$ restricts $w$ to a half-plane, which on the circle corresponds to the angular interval $(\phi_1 - \pi/2, \phi_1 + \pi/2)$. Since both constraints are independent, the allowed region for $w$ is the intersection of these two intervals. If $\delta = |\phi_1 - \phi_2|$ is the smaller angle between the vectors, the intersection of two intervals of length $\pi$ separated by $\delta$ results in an arc of length:
 \begin{equation}
-    L(\delta) = \pi - \delta
+    \boxed{L(\delta) = \pi - \delta}
 \end{equation}
 
-\subsection*{Part (b)}
+\subsection*{Part (b) - Two-dimensional volume and angular integration}
 
 Let's show that 
-\[
+\begin{equation}
 \mathrm{d}^{2}w\delta\left(\boldsymbol{w}^{2}-2\right)=\frac{1}{2}\mathrm{~d}\theta
-\]
+\end{equation}
 
-Using tranformation to polar coordinates:
-\[
+Using transformation to polar coordinates:
+\begin{equation}
 \mathrm{d}^{2}w\delta\left(\boldsymbol{w}^{2}-2\right) = \delta\left(r^{2}-2\right)r\,\mathrm{d}r\,\mathrm{d}\theta
-\]
+\end{equation}
 
 Now, let's use the identity of the delta function for composite functions:
-\[
+\begin{equation}
 \delta(f(r))=\sum_{i}\frac{1}{\left|f^{\prime}\left(r_{i}\right)\right|}\delta\left(r-r_{i}\right)
-\]
+\end{equation}
 
 Here, our function is $f(r) = r^2 - 2$, which implies $f'(r) = 2r$. The roots are $r_{1,2} = \pm\sqrt{2}$. Applying the identity yields:
-\[
+\begin{equation}
 \delta\left(r^{2}-2\right) = \frac{1}{2\sqrt{2}}\left[\delta\left(r-\sqrt{2}\right)+\delta\left(r+\sqrt{2}\right)\right]
-\]
+\end{equation}
 
 Integrating out the radial degree of freedom $r$ (from $0$ to $\infty$) will give:
-\begin{align*}
+\begin{align}
 \int_{0}^{\infty}\delta\left(r^{2}-2\right)r\,\mathrm{d}r\,\mathrm{d}\theta 
-&= \int_{0}^{\infty}\frac{1}{2\sqrt{2}}\left[\delta\left(r-\sqrt{2}\right)+\delta\left(r+\sqrt{2}\right)\right]r\,\mathrm{d}r\,\mathrm{d}\theta \\
-&= \frac{1}{2\sqrt{2}}\left(\sqrt{2}\right)\mathrm{d}\theta \\
+&= \int_{0}^{\infty}\frac{1}{2\sqrt{2}}\left[\delta\left(r-\sqrt{2}\right)+\delta\left(r+\sqrt{2}\right)\right]r\,\mathrm{d}r\,\mathrm{d}\theta \nonumber \\
+&= \frac{1}{2\sqrt{2}}\left(\sqrt{2}\right)\mathrm{d}\theta \nonumber \\
 &= \frac{1}{2}\mathrm{d}\theta
-\end{align*}
+\end{align}
 
 Notice that because the integral is from $0$ to $\infty$, the root at $-\sqrt{2}$ falls outside the domain of integration, so the term $\delta\left(r+\sqrt{2}\right)$ does not contribute. 
 
 Therefore, we can substitute this measure back into the original calculation for the integral and see that:
-\begin{align*}
-Z_{\xi}(0) &= \int_{\mathbb{R}^{2}}\mathrm{d}^{2}w\,\delta\left(\boldsymbol{w}^{2}-2\right)\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{1}\cdot\boldsymbol{w}\right)\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{2}\cdot\boldsymbol{w}\right) \\
+\begin{align}
+Z_{\xi}(0) &= \int_{\mathbb{R}^{2}}\mathrm{d}^{2}w\,\delta\left(\boldsymbol{w}^{2}-2\right)\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{1}\cdot\boldsymbol{w}\right)\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{2}\cdot\boldsymbol{w}\right) \nonumber \\
 &= \frac{1}{2}\int_{0}^{2\pi} \mathrm{d}\theta\,\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{1}\cdot\boldsymbol{w}\right)\Theta\left(\frac{1}{\sqrt{2}}\boldsymbol{\xi}^{2}\cdot\boldsymbol{w}\right)
-\end{align*}
+\end{align}
 
 The contribution to this integral will only come from the angular regions where both $\Theta$ functions are equal to 1. As established, this is exactly going to be the allowed arc of length $\pi-\delta$ from section (a). 
 
 Therefore, evaluating the integral over the valid angular domain, we get:
-\[
-Z_{\xi}(0)=\frac{1}{2}(\pi-\delta)
-\]
+\begin{equation}
+\boxed{Z_{\xi}(0)=\frac{1}{2}(\pi-\delta)}
+\end{equation}
 
-\subsection*{Part (c)}
+\subsection*{Part (c) - Average partition function, average logarithm, and Jensen's inequality}
 
 It is given that the directions of $\boldsymbol{\xi}^1$ and $\boldsymbol{\xi}^2$ are independent and uniformly distributed on the circle, which implies that the smaller angle between them, $\delta$, is uniformly distributed on $[0, \pi]$.
 
 First, we compute exactly $\langle Z_{\xi}(0)\rangle_{\xi}$. Because the expectation value is taken over the distribution of the angle $\delta$, we have:
-\begin{align*}
-\langle Z_{\xi}(0)\rangle_{\xi} &= \left\langle \frac{1}{2}(\pi-\delta) \right\rangle_{\xi} \\
+\begin{align}
+\langle Z_{\xi}(0)\rangle_{\xi} &= \left\langle \frac{1}{2}(\pi-\delta) \right\rangle_{\xi} \nonumber \\
 &= \frac{1}{2}\left(\pi - \langle \delta \rangle_{\xi}\right)
-\end{align*}
+\end{align}
 Since $\delta \sim U(0, \pi)$, its expected value is $\langle \delta \rangle_{\xi} = \frac{\pi}{2}$. Therefore:
-\[
-\langle Z_{\xi}(0)\rangle_{\xi} = \frac{1}{2}\left(\pi - \frac{\pi}{2}\right) = \frac{\pi}{4}
-\]
+\begin{equation}
+\boxed{\langle Z_{\xi}(0)\rangle_{\xi} = \frac{1}{2}\left(\pi - \frac{\pi}{2}\right) = \frac{\pi}{4}}
+\end{equation}
 
 Now, let us calculate the expected value of the logarithm, $\langle \ln Z_{\xi}(0)\rangle_{\xi}$:
-\begin{align*}
-\langle \ln Z_{\xi}(0)\rangle_{\xi} &= \left\langle \ln\left[\frac{1}{2}(\pi-\delta)\right] \right\rangle_{\xi} \\
-&= \frac{1}{\pi}\int_{0}^{\pi} \ln\left[\frac{1}{2}(\pi-\delta)\right]\,\mathrm{d}\delta
-\end{align*}
+\begin{align}
+\langle \ln Z_{\xi}(0)\rangle_{\xi} &= \left\langle \ln\left[\frac{1}{2}(\pi-\delta)\right] \right\rangle_{\xi} \nonumber \\
+&= \frac{1}{\pi}\int_{0}^{\pi} \ln\left[\frac{1}{2}(\pi-\delta)\right]\,\mathrm{d}delta
+\end{align}
 
 We perform a change of variables, letting $x = \frac{1}{2}(\pi-\delta)$, which gives $\mathrm{d}\delta = -2\,\mathrm{d}x$. The limits of integration change from $\delta=0 \to x=\frac{\pi}{2}$ and $\delta=\pi \to x=0$.
 The integral becomes:
-\begin{align*}
-\langle \ln Z_{\xi}(0)\rangle_{\xi} &= \frac{1}{\pi}\int_{\pi/2}^{0} \ln(x)\,(-2\,\mathrm{d}x) \\
+\begin{align}
+\langle \ln Z_{\xi}(0)\rangle_{\xi} &= \frac{1}{\pi}\int_{\pi/2}^{0} \ln(x)\,(-2\,\mathrm{d}x) \nonumber \\
 &= \frac{2}{\pi}\int_{0}^{\pi/2} \ln(x)\,\mathrm{d}x
-\end{align*}
+\end{align}
 
 Using the known anti-derivative $\int \ln(x)\,\mathrm{d}x = x\ln(x) - x$, we evaluate the definite integral:
-\begin{align*}
-\langle \ln Z_{\xi}(0)\rangle_{\xi} &= \frac{2}{\pi} \Big[ x\ln(x) - x \Big]_{0}^{\pi/2} \\
+\begin{align}
+\langle \ln Z_{\xi}(0)\rangle_{\xi} &= \frac{2}{\pi} \Big[ x\ln(x) - x \Big]_{0}^{\pi/2} \nonumber \\
 &= \frac{2}{\pi}\left(\frac{\pi}{2}\ln\left(\frac{\pi}{2}\right) - \frac{\pi}{2} - \lim_{x\to 0^+}(x\ln(x) - x)\right)
-\end{align*}
+\end{align}
 Since $\lim_{x\to 0^+} x\ln(x) = 0$, we find:
-\[
-\langle \ln Z_{\xi}(0)\rangle_{\xi} = \ln\left(\frac{\pi}{2}\right) - 1
-\]
+\begin{equation}
+\boxed{\langle \ln Z_{\xi}(0)\rangle_{\xi} = \ln\left(\frac{\pi}{2}\right) - 1}
+\end{equation}
 
 Finally, comparing the two quantities, we see that $\ln \langle Z_{\xi}(0)\rangle_{\xi} = \ln\left(\frac{\pi}{4}\right) \approx -0.241$. 
 Evaluating the expected value of the logarithm, we get $\langle \ln Z_{\xi}(0)\rangle_{\xi} = \ln\left(\frac{\pi}{2}\right) - 1 \approx -0.548$.
 As expected by Jensen's inequality for the concave logarithm function, we have:
-\[
-\ln \langle Z_{\xi}(0)\rangle_{\xi} > \langle \ln Z_{\xi}(0)\rangle_{\xi}
-\]
+\begin{equation}
+\boxed{\ln \langle Z_{\xi}(0)\rangle_{\xi} > \langle \ln Z_{\xi}(0)\rangle_{\xi}}
+\end{equation}
 
-\subsection*{Part (d)}
+\subsection*{Part (d) - High-dimensional volume, constraints, and margins}
 
 Geometrically, $Z_{\xi}(\kappa)$ represents the surface volume of an $N$-dimensional hypersphere of radius $\sqrt{N}$ that remains after applying $M$ random half-space constraints. Each constraint $\mu$ is defined by a hyperplane perpendicular to the random normal vector $\boldsymbol{\xi}^{\mu}$. The parameter $\kappa$ dictates the margin, which is proportional to the distance of these hyperplanes from the origin. The intersection of all these allowed half-spaces on the sphere forms a random spherical polytope, and $Z_{\xi}(\kappa)$ is exactly the volume of this polytope.
 
@@ -430,183 +433,183 @@ The constraint is given by $\frac{1}{\sqrt{N}}\boldsymbol{\xi}^{\mu}\cdot\boldsy
 
 One might intuitively think that for a sufficiently large $\kappa$ (such as $\kappa=N$), the allowed volume would strictly vanish. However, as you correctly noted, because the Gaussian random vectors $\boldsymbol{\xi}^{\mu}$ are not bounded, the projection $\frac{1}{\sqrt{N}}\boldsymbol{\xi}^{\mu}\cdot\boldsymbol{w}$ can theoretically take arbitrarily large values. Therefore, for any finite $\kappa$, the allowed volume does not strictly become zero, though the probability of survival becomes exponentially small.
 
-\subsection*{Part (e)}
+\subsection*{Part (e) - Local fields, margin functions, and annealed volume average}
 
 Let us define:
-\[
+\begin{equation}
 h_{\mu}(\boldsymbol{w})=\frac{1}{\sqrt{N}}\sum_{i=1}^{N}\xi_{i}^{\mu}w_{i}
-\]
+\end{equation}
 This is a standard Gaussian variable. A linear combination of independent Gaussian variables results in another Gaussian variable. Let us calculate its mean and variance over the disorder $\boldsymbol{\xi}$.
 
 The mean is:
-\[
+\begin{equation}
 \left\langle \frac{1}{\sqrt{N}}\sum_{i=1}^{N}\xi_{i}^{\mu}w_{i} \right\rangle_{\xi} = 0
-\]
+\end{equation}
 
 Because the elements $\xi_{i}^{\mu}$ are independent and have a variance of 1, the variance of the sum is:
-\begin{align*}
-\text{Var}\left(h_{\mu}(\boldsymbol{w})\right) & = \frac{1}{N}\sum_{i=1}^{N}w_{i}^{2}\text{Var}\left(\xi_{i}^{\mu}\right)\\
+\begin{align}
+\text{Var}\left(h_{\mu}(\boldsymbol{w})\right) & = \frac{1}{N}\sum_{i=1}^{N}w_{i}^{2}\text{Var}\left(\xi_{i}^{\mu}\right) \nonumber \\
  & = \frac{1}{N}\sum_{i=1}^{N}w_{i}^{2}
-\end{align*}
+\end{align}
 Since $\boldsymbol{w}$ is restricted to the sphere $\boldsymbol{w}^2 = N$, we have $\sum_{i=1}^{N}w_{i}^{2} = N$. Therefore:
-\[
+\begin{equation}
 \text{Var}\left(h_{\mu}(\boldsymbol{w})\right) = \frac{1}{N}(N) = 1
-\]
+\end{equation}
 Thus, $h_{\mu}(\boldsymbol{w})$ is a standard normal variable, $h_{\mu} \sim \mathcal{N}(0,1)$.
 
 Now let us define:
-\[
+\begin{equation}
 H(\kappa)=\int_{\kappa}^{\infty}\frac{\mathrm{d}t}{\sqrt{2\pi}}\exp\left(-\frac{t^{2}}{2}\right)
-\]
+\end{equation}
 
 Let us show that $\langle\Theta(h_{\mu}(\boldsymbol{w})-\kappa)\rangle_{\xi}=H(\kappa)$. Even though $h_{\mu}(\boldsymbol{w})$ is a random function that depends on the $N$-dimensional Gaussian random vector $\boldsymbol{\xi}^\mu$, we have shown that we can treat this function exactly as a one-dimensional standard normal random variable. This makes the calculation easy:
-\begin{align*}
+\begin{align}
 \langle \Theta(h_{\mu}(\boldsymbol{w})-\kappa) \rangle_{\xi} & = \int_{-\infty}^{\infty} \Theta(h_{\mu}-\kappa) \frac{1}{\sqrt{2\pi}} \exp\left(-\frac{h_{\mu}^{2}}{2}\right) \mathrm{d}h_{\mu}
-\end{align*}
+\end{align}
 
 Because we are integrating over the scalar value $h_{\mu}$ directly, the Heaviside step function $\Theta(h_{\mu}-\kappa)$ simply restricts the domain where the integrand is non-zero. It equals 1 when $h_{\mu} > \kappa$, and 0 otherwise. This cleanly sets the lower bound of our integral to $\kappa$:
-\[
-\langle \Theta(h_{\mu}(\boldsymbol{w})-\kappa) \rangle_{\xi} = \int_{\kappa}^{\infty} \frac{1}{\sqrt{2\pi}} \exp\left(-\frac{h_{\mu}^{2}}{2}\right) \mathrm{d}h_{\mu} = H(\kappa)
-\]
+\begin{equation}
+\boxed{\langle \Theta(h_{\mu}(\boldsymbol{w})-\kappa) \rangle_{\xi} = \int_{\kappa}^{\infty} \frac{1}{\sqrt{2\pi}} \exp\left(-\frac{h_{\mu}^{2}}{2}\right) \mathrm{d}h_{\mu} = H(\kappa)}
+\end{equation}
 as needed.
 
 Finally, we use this to compute the annealed average $\langle Z_{\xi}(\kappa) \rangle_{\xi}$. Because the constraints are independent, the expected value of the product is the product of the expected values:
-\begin{align*}
-\langle Z_{\xi}(\kappa) \rangle_{\xi} & = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \left\langle \prod_{\mu=1}^{M}\Theta(h_{\mu}(\boldsymbol{w})-\kappa) \right\rangle_{\xi} \\
-& = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \prod_{\mu=1}^{M} \left\langle \Theta(h_{\mu}(\boldsymbol{w})-\kappa) \right\rangle_{\xi} \\
-& = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \left[ H(\kappa) \right]^M
-\end{align*}
+\begin{align}
+\langle Z_{\xi}(\kappa) \rangle_{\xi} & = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \left\langle \prod_{\mu=1}^{M}\Theta(h_{\mu}(\boldsymbol{w})-\kappa) \right\rangle_{\xi} \nonumber \\
+& = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \prod_{\mu=1}^{M} \left\langle \Theta(h_{\mu}(\boldsymbol{w})-\kappa) \right\rangle_{\xi} \nonumber \\
+& = \boxed{\int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \left[ H(\kappa) \right]^M}
+\end{align}
 
-\subsection*{Part (f)}
+\subsection*{Part (f) - Spherical solid angle, total volume, and annealed entropy}
 
 Let us evaluate the integral:
-\[
+\begin{equation}
 I = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N)
-\]
+\end{equation}
 We transition to $N$-dimensional spherical coordinates, where the volume element is $\mathrm{d}^{N}w = r^{N-1} \mathrm{d}r \mathrm{d}\Omega_N$, and $\mathrm{d}\Omega_N$ is the differential solid angle. We use the standard formula for the total solid angle of an $N$-dimensional sphere:
-\[
+\begin{equation}
 \Omega_N = \int \mathrm{d}\Omega_N = \frac{2\pi^{N/2}}{\Gamma(N/2)}
-\]
+\end{equation}
 Using the delta function identity on $\delta(r^2 - N)$:
-\[
+\begin{equation}
 \delta(r^2 - N) = \frac{1}{2\sqrt{N}}\left[\delta\left(r-\sqrt{N}\right)+\delta\left(r+\sqrt{N}\right)\right]
-\]
+\end{equation}
 Substituting this into the integral and integrating out the radial part (noting that the $r+\sqrt{N}$ root is outside the integration bounds $r \in [0, \infty)$):
-\begin{align*}
-I & = \Omega_N \int_{0}^{\infty} r^{N-1} \frac{1}{2\sqrt{N}} \delta\left(r-\sqrt{N}\right) \mathrm{d}r \\
-& = \frac{2\pi^{N/2}}{\Gamma(N/2)} \frac{\left(\sqrt{N}\right)^{N-1}}{2\sqrt{N}} \\
-& = \frac{\pi^{N/2}}{\Gamma(N/2)} \frac{N^{(N-1)/2}}{N^{1/2}} \\
+\begin{align}
+I & = \Omega_N \int_{0}^{\infty} r^{N-1} \frac{1}{2\sqrt{N}} \delta\left(r-\sqrt{N}\right) \mathrm{d}r \nonumber \\
+& = \frac{2\pi^{N/2}}{\Gamma(N/2)} \frac{\left(\sqrt{N}\right)^{N-1}}{2\sqrt{N}} \nonumber \\
+& = \frac{\pi^{N/2}}{\Gamma(N/2)} \frac{N^{(N-1)/2}}{N^{1/2}} \nonumber \\
 & = \frac{\pi^{N/2}N^{(N-2)/2}}{\Gamma(N/2)}
-\end{align*}
+\end{align}
 as required.
 
 Now, we use this to compute the annealed entropy. From section (e), we know that $\langle Z_{\xi}(\kappa) \rangle_{\xi} = I \cdot [H(\kappa)]^M$, where $M = \alpha N$. Taking the logarithm and dividing by $N$:
-\begin{align*}
-\frac{1}{N}\ln\langle Z_{\xi}(\kappa)\rangle_{\xi} & = \frac{1}{N}\left[ \alpha N \ln H(\kappa) + \ln I \right] \\
+\begin{align}
+\frac{1}{N}\ln\langle Z_{\xi}(\kappa)\rangle_{\xi} & = \frac{1}{N}\left[ \alpha N \ln H(\kappa) + \ln I \right] \nonumber \\
 & = \alpha \ln H(\kappa) + \frac{1}{N} \ln\left( \frac{\pi^{N/2}N^{(N-2)/2}}{\Gamma(N/2)} \right)
-\end{align*}
+\end{align}
 
 Let us expand the logarithm of $I$:
-\[
+\begin{equation}
 \ln I = \frac{N}{2}\ln\pi + \frac{N-2}{2}\ln N - \ln\Gamma(N/2)
-\]
+\end{equation}
 We apply Stirling's approximation for the Gamma function, $\ln\Gamma(x) \approx x\ln x - x$, with $x = N/2$:
-\begin{align*}
-\ln\Gamma(N/2) & \approx \frac{N}{2}\ln\left(\frac{N}{2}\right) - \frac{N}{2} \\
+\begin{align}
+\ln\Gamma(N/2) & \approx \frac{N}{2}\ln\left(\frac{N}{2}\right) - \frac{N}{2} \nonumber \\
 & = \frac{N}{2}\ln N - \frac{N}{2}\ln 2 - \frac{N}{2}
-\end{align*}
+\end{align}
 Substituting this back into the expansion of $\ln I$:
-\begin{align*}
-\ln I & \approx \frac{N}{2}\ln\pi + \frac{N}{2}\ln N - \ln N - \left( \frac{N}{2}\ln N - \frac{N}{2}\ln 2 - \frac{N}{2} \right) \\
-& = \frac{N}{2}\ln\pi - \ln N + \frac{N}{2}\ln 2 + \frac{N}{2} \\
-& = \frac{N}{2}\left[ 1 + \ln\pi + \ln 2 \right] - \ln N \\
+\begin{align}
+\ln I & \approx \frac{N}{2}\ln\pi + \frac{N}{2}\ln N - \ln N - \left( \frac{N}{2}\ln N - \frac{N}{2}\ln 2 - \frac{N}{2} \right) \nonumber \\
+& = \frac{N}{2}\ln\pi - \ln N + \frac{N}{2}\ln 2 + \frac{N}{2} \nonumber \\
+& = \frac{N}{2}\left[ 1 + \ln\pi + \ln 2 \right] - \ln N \nonumber \\
 & = \frac{N}{2}\left[ 1 + \ln(2\pi) \right] - \ln N
-\end{align*}
+\end{align}
 
 Dividing by $N$ and taking the thermodynamic large-$N$ limit, the term $\frac{\ln N}{N}$ vanishes. Thus, up to subleading terms in $N$:
-\[
-\frac{1}{N}\ln\langle Z_{\xi}(\kappa)\rangle_{\xi} = \frac{1}{2}[1+\ln(2\pi)] + \alpha \ln H(\kappa)
-\]
+\begin{equation}
+\boxed{\frac{1}{N}\ln\langle Z_{\xi}(\kappa)\rangle_{\xi} = \frac{1}{2}[1+\ln(2\pi)] + \alpha \ln H(\kappa)}
+\end{equation}
 
 This quantity is called the \textbf{annealed entropy} because it is calculated by averaging the partition function (the volume) over the disorder \textit{before} taking the logarithm ($\ln\langle Z \rangle$). 
 
 It is not necessarily equal to the \textbf{typical (or quenched) entropy}, defined as $N^{-1}\langle \ln Z_{\xi}(\kappa) \rangle_{\xi}$, where the average is taken \textit{after} the logarithm. Due to Jensen's inequality for the concave logarithm function, we generally have $\ln\langle Z \rangle \ge \langle \ln Z \rangle$. We already observed this exact phenomenon in the 2D warm-up (section c), where the annealed entropy $\ln(\pi/4) \approx -0.24$ was strictly greater than the quenched entropy $\ln(\pi/2)-1 \approx -0.55$. To compute the true typical entropy in high dimensions, the replica trick is required.
 
-\subsection*{Part (g)}
+\subsection*{Part (g) - Replicated volume and shared disorder coupling}
 
 The replica identity is a mathematical trick used to compute the quenched average of the logarithm of the partition function:
-\[
+\begin{equation}
 \langle \ln Z_{\xi}(\kappa) \rangle_{\xi} = \lim_{n\rightarrow0}\frac{\langle Z_{\xi}(\kappa)^{n} \rangle_{\xi}-1}{n}
-\]
+\end{equation}
 To use this, we write the $n$-th power of the partition function, $Z_{\xi}(\kappa)^n$, by introducing $n$ independent copies (replicas) of the system, denoted by the variables $\boldsymbol{w}^1, \dots, \boldsymbol{w}^n$:
-\begin{align*}
-Z_{\xi}(\kappa)^{n} & = \prod_{a=1}^{n} \left[ \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w^{a}\,\delta\left((\boldsymbol{w}^{a})^{2}-N\right)\prod_{\mu=1}^{M}\Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right] \\
-& = \int_{\mathbb{R}^{nN}} \left( \prod_{a=1}^{n} \mathrm{d}^{N}w^{a}\,\delta\left((\boldsymbol{w}^{a})^{2}-N\right) \right) \prod_{\mu=1}^{M} \left( \prod_{a=1}^{n} \Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right)
-\end{align*}
+\begin{align}
+Z_{\xi}(\kappa)^{n} & = \prod_{a=1}^{n} \left[ \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w^{a}\,\delta\left((\boldsymbol{w}^{a})^{2}-N\right)\prod_{\mu=1}^{M}\Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right] \nonumber \\
+& = \boxed{\int_{\mathbb{R}^{nN}} \left( \prod_{a=1}^{n} \mathrm{d}^{N}w^{a}\,\delta\left((\boldsymbol{w}^{a})^{2}-N\right) \right) \prod_{\mu=1}^{M} \left( \prod_{a=1}^{n} \Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right)}
+\end{align}
 
 Before the disorder average, the replicas are completely decoupled; the integral factorizes nicely into $n$ independent integrations over the spheres. The volume part is exactly the same for each replica because the geometric shape of the system (the $N$-dimensional sphere) before the constraints does not change between different replicas.
 
 However, when we take the disorder average $\langle Z_{\xi}(\kappa)^n \rangle_{\xi}$, we must average over the random vectors $\boldsymbol{\xi}^\mu$. Because the variables $\boldsymbol{w}^a$ from different replicas are evaluated using the exact same random constraints $h_\mu$, the average must be located \textit{outside} of the multiplicity (the product over the replicas):
-\[
+\begin{equation}
 \left\langle \prod_{a=1}^{n} \Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right\rangle_{\xi} \neq \prod_{a=1}^{n} \left\langle \Theta\left(h_{\mu}(\boldsymbol{w}^{a})-\kappa\right) \right\rangle_{\xi}
-\]
+\end{equation}
 This non-factorization upon averaging over the shared disorder $\boldsymbol{\xi}$ is what fundamentally couples the replicas together.
 
-\subsection*{Part (h)}
+\subsection*{Part (h) - Joint local-field distribution and replica overlap matrix}
 
 For one constraint $\mu$, let us define the variables for each replica $a$:
-\[
+\begin{equation}
 h_{\mu}^{a}=\frac{1}{\sqrt{N}}\sum_{i=1}^{N}\xi_{i}^{\mu}w_{i}^{a}, \quad a=1,\dots,n
-\]
+\end{equation}
 To show that $(h_{\mu}^{1}, \dots, h_{\mu}^{n})$ is a multivariate Gaussian, we rely on the property that any linear combination of its components is also Gaussian. Any linear combination $\sum_{a} c_a h_\mu^a$ is simply a linear combination of the underlying independent standard normal variables $\xi_i^\mu$. Therefore, the joint distribution is indeed a centered multivariate Gaussian.
 
 Let us compute its covariance matrix $Q_{ab} = \langle h_{\mu}^{a}h_{\mu}^{b} \rangle_{\xi}$:
-\begin{align*}
-Q_{ab} & = \left\langle \left( \frac{1}{\sqrt{N}}\sum_{i=1}^{N}\xi_{i}^{\mu}w_{i}^{a} \right) \left( \frac{1}{\sqrt{N}}\sum_{j=1}^{N}\xi_{j}^{\mu}w_{j}^{b} \right) \right\rangle_{\xi} \\
+\begin{align}
+Q_{ab} & = \left\langle \left( \frac{1}{\sqrt{N}}\sum_{i=1}^{N}\xi_{i}^{\mu}w_{i}^{a} \right) \left( \frac{1}{\sqrt{N}}\sum_{j=1}^{N}\xi_{j}^{\mu}w_{j}^{b} \right) \right\rangle_{\xi} \nonumber \\
 & = \frac{1}{N}\sum_{i=1}^{N}\sum_{j=1}^{N}w_{i}^{a}w_{j}^{b}\left\langle \xi_{i}^{\mu}\xi_{j}^{\mu} \right\rangle_{\xi}
-\end{align*}
+\end{align}
 Since the components of $\boldsymbol{\xi}^{\mu}$ are independent standard Gaussian variables, their covariance is $\langle \xi_{i}^{\mu}\xi_{j}^{\mu} \rangle_{\xi} = \delta_{ij}$. Applying this collapses the double sum:
-\begin{align*}
-Q_{ab} & = \frac{1}{N}\sum_{i=1}^{N}\sum_{j=1}^{N}w_{i}^{a}w_{j}^{b}\delta_{ij} \\
-& = \frac{1}{N}\sum_{i=1}^{N}w_{i}^{a}w_{i}^{b}
-\end{align*}
+\begin{align}
+Q_{ab} & = \frac{1}{N}\sum_{i=1}^{N}\sum_{j=1}^{N}w_{i}^{a}w_{j}^{b}\delta_{ij} \nonumber \\
+& = \boxed{\frac{1}{N}\sum_{i=1}^{N}w_{i}^{a}w_{i}^{b}}
+\end{align}
 
 For the diagonal elements ($a=b$), we have:
-\[
+\begin{equation}
 Q_{aa} = \frac{1}{N}\sum_{i=1}^{N}w_{i}^{a}w_{i}^{a} = \frac{(\boldsymbol{w}^{a})^2}{N}
-\]
-Because of the spherical constraint $(\boldsymbol{w}^a)^2 = N$ for every replica, we immediately get $Q_{aa} = 1$.
+\end{equation}
+Because of the spherical constraint $(\boldsymbol{w}^a)^2 = N$ for every replica, we immediately get $\boxed{Q_{aa} = 1}$.
 
 Finally, knowing that the vector is a centered multivariate Gaussian ($\boldsymbol{\mu} = 0$) with covariance matrix $\Sigma = Q$, we can directly substitute these into the standard probability density function formula for a multivariate Gaussian, $f(\boldsymbol{x}) = \frac{1}{(2\pi)^{n/2}\sqrt{\det\Sigma}} \exp\left(-\frac{1}{2}\boldsymbol{x}^T \Sigma^{-1} \boldsymbol{x}\right)$:
-\[
-p_{Q}(h_{1},\dots,h_{n}) = \frac{1}{(2\pi)^{n/2}\sqrt{\det Q}}\exp\left[-\frac{1}{2}\sum_{a,b=1}^{n}h_{a}(Q^{-1})_{ab}h_{b}\right]
-\]
+\begin{equation}
+\boxed{p_{Q}(h_{1},\dots,h_{n}) = \frac{1}{(2\pi)^{n/2}\sqrt{\det Q}}\exp\left[-frac{1}{2}\sum_{a,b=1}^{n}h_{a}(Q^{-1})_{ab}h_{b}\right]}
+\end{equation}
 
-\subsection*{Part (i)}
+\subsection*{Part (i) - Single-constraint survival probability and statistical factorization}
 
 To find the probability that a single random constraint $\mu$ is satisfied by all $n$ replicas simultaneously, we must evaluate the expectation value of the product of the step functions over the specific disorder realization $\boldsymbol{\xi}^\mu$:
-\[
+\begin{equation}
 \left\langle \prod_{a=1}^{n}\Theta(h_{\mu}^{a}-\kappa) \right\rangle_{\xi}
-\]
+\end{equation}
 Instead of calculating a massive $N$-dimensional integral over $\boldsymbol{\xi}^\mu$, we can integrate over the joint probability density $p_Q(h_1, \dots, h_n)$ of the effective variables $h_a$, which we derived in section (h). 
 
 The step functions $\Theta(h_a - \kappa)$ act as bounds filters that strictly limit the integration window for each variable to the range $[\kappa, \infty)$. Therefore, the expected value becomes exactly the integral of the joint density over this domain:
-\begin{align*}
-\Psi_{n}(Q;\kappa) & = \int_{-\infty}^{\infty}\mathrm{d}h_{1}\cdots\int_{-\infty}^{\infty}\mathrm{d}h_{n} \, p_{Q}(h_{1},\dots,h_{n}) \prod_{a=1}^{n}\Theta(h_{a}-\kappa) \\
-& = \int_{\kappa}^{\infty}\mathrm{d}h_{1}\cdots\int_{\kappa}^{\infty}\mathrm{d}h_{n} \, \frac{1}{(2\pi)^{n/2}\sqrt{\det Q}}\exp\left[-\frac{1}{2}\sum_{a,b=1}^{n}h_{a}(Q^{-1})_{ab}h_{b}\right]
-\end{align*}
+\begin{align}
+\Psi_{n}(Q;\kappa) & = \int_{-\infty}^{\infty}\mathrm{d}h_{1}\cdots\int_{-\infty}^{\infty}\mathrm{d}h_{n} \, p_{Q}(h_{1},\dots,h_{n}) \prod_{a=1}^{n}\Theta(h_{a}-\kappa) \nonumber \\
+& = \boxed{\int_{\kappa}^{\infty}\mathrm{d}h_{1}\cdots\int_{\kappa}^{\infty}\mathrm{d}h_{n} \, \frac{1}{(2\pi)^{n/2}\sqrt{\det Q}}\exp\left[-\frac{1}{2}\sum_{a,b=1}^{n}h_{a}(Q^{-1})_{ab}h_{b}\right]}
+\end{align}
 This establishes the expression for $\Psi_n(Q; \kappa)$, effectively absorbing the disorder average over $\boldsymbol{\xi}^\mu$ into the covariance matrix $Q$.
 
 Now, we consider the full system with $M = \alpha N$ constraints. The random vectors $\boldsymbol{\xi}^1, \dots, \boldsymbol{\xi}^M$ are completely independent of each other. While the replicas are strongly coupled \textit{within} a single constraint $\mu$ (as captured by the off-diagonal terms of $Q$ inside $\Psi_n$), there is zero correlation \textit{between} different constraints. 
 
 Because the constraints are statistically independent, the expected value of the product over $\mu$ factorizes precisely into the product of the expected values:
-\[
+\begin{equation}
 \left\langle \prod_{\mu=1}^{M} \left( \prod_{a=1}^{n} \Theta(h_{\mu}^{a}-\kappa) \right) \right\rangle_{\xi} = \prod_{\mu=1}^{M} \left\langle \prod_{a=1}^{n} \Theta(h_{\mu}^{a}-\kappa) \right\rangle_{\xi} = \prod_{\mu=1}^{M} \Psi_{n}(Q;\kappa)
-\]
+\end{equation}
 Since all $M$ constraints are drawn from the identical distribution, this product is simply $[\Psi_n(Q; \kappa)]^M$. Using the relation $M = \alpha N$, we can write this in an exponential form:
-\[
-[\Psi_{n}(Q;\kappa)]^{M} = [\Psi_{n}(Q;\kappa)]^{\alpha N} = \exp\left[\alpha N \ln \Psi_{n}(Q;\kappa)\right]
-\]
+\begin{equation}
+\boxed{[\Psi_{n}(Q;\kappa)]^{M} = [\Psi_{n}(Q;\kappa)]^{\alpha N} = \exp\left[\alpha N \ln \Psi_{n}(Q;\kappa)\right]}
+\end{equation}
 
 \subsection*{Part (j)}
 
