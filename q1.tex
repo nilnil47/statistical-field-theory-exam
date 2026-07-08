@@ -430,7 +430,7 @@ The constraint is given by $\frac{1}{\sqrt{N}}\boldsymbol{\xi}^{\mu}\cdot\boldsy
 
 One might intuitively think that for a sufficiently large $\kappa$ (such as $\kappa=N$), the allowed volume would strictly vanish. However, as you correctly noted, because the Gaussian random vectors $\boldsymbol{\xi}^{\mu}$ are not bounded, the projection $\frac{1}{\sqrt{N}}\boldsymbol{\xi}^{\mu}\cdot\boldsymbol{w}$ can theoretically take arbitrarily large values. Therefore, for any finite $\kappa$, the allowed volume does not strictly become zero, though the probability of survival becomes exponentially small.
 
-\subsection*{e}
+\subsection*{Part (e)}
 
 Let us define:
 \[
@@ -476,5 +476,60 @@ Finally, we use this to compute the annealed average $\langle Z_{\xi}(\kappa) \r
 & = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \prod_{\mu=1}^{M} \left\langle \Theta(h_{\mu}(\boldsymbol{w})-\kappa) \right\rangle_{\xi} \\
 & = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N) \left[ H(\kappa) \right]^M
 \end{align*}
+
+\subsection*{Part (f)}
+
+Let us evaluate the integral:
+\[
+I = \int_{\mathbb{R}^{N}}\mathrm{d}^{N}w\,\delta(\boldsymbol{w}^{2}-N)
+\]
+We transition to $N$-dimensional spherical coordinates, where the volume element is $\mathrm{d}^{N}w = r^{N-1} \mathrm{d}r \mathrm{d}\Omega_N$, and $\mathrm{d}\Omega_N$ is the differential solid angle. We use the standard formula for the total solid angle of an $N$-dimensional sphere:
+\[
+\Omega_N = \int \mathrm{d}\Omega_N = \frac{2\pi^{N/2}}{\Gamma(N/2)}
+\]
+Using the delta function identity on $\delta(r^2 - N)$:
+\[
+\delta(r^2 - N) = \frac{1}{2\sqrt{N}}\left[\delta\left(r-\sqrt{N}\right)+\delta\left(r+\sqrt{N}\right)\right]
+\]
+Substituting this into the integral and integrating out the radial part (noting that the $r+\sqrt{N}$ root is outside the integration bounds $r \in [0, \infty)$):
+\begin{align*}
+I & = \Omega_N \int_{0}^{\infty} r^{N-1} \frac{1}{2\sqrt{N}} \delta\left(r-\sqrt{N}\right) \mathrm{d}r \\
+& = \frac{2\pi^{N/2}}{\Gamma(N/2)} \frac{\left(\sqrt{N}\right)^{N-1}}{2\sqrt{N}} \\
+& = \frac{\pi^{N/2}}{\Gamma(N/2)} \frac{N^{(N-1)/2}}{N^{1/2}} \\
+& = \frac{\pi^{N/2}N^{(N-2)/2}}{\Gamma(N/2)}
+\end{align*}
+as required.
+
+Now, we use this to compute the annealed entropy. From section (e), we know that $\langle Z_{\xi}(\kappa) \rangle_{\xi} = I \cdot [H(\kappa)]^M$, where $M = \alpha N$. Taking the logarithm and dividing by $N$:
+\begin{align*}
+\frac{1}{N}\ln\langle Z_{\xi}(\kappa)\rangle_{\xi} & = \frac{1}{N}\left[ \alpha N \ln H(\kappa) + \ln I \right] \\
+& = \alpha \ln H(\kappa) + \frac{1}{N} \ln\left( \frac{\pi^{N/2}N^{(N-2)/2}}{\Gamma(N/2)} \right)
+\end{align*}
+
+Let us expand the logarithm of $I$:
+\[
+\ln I = \frac{N}{2}\ln\pi + \frac{N-2}{2}\ln N - \ln\Gamma(N/2)
+\]
+We apply Stirling's approximation for the Gamma function, $\ln\Gamma(x) \approx x\ln x - x$, with $x = N/2$:
+\begin{align*}
+\ln\Gamma(N/2) & \approx \frac{N}{2}\ln\left(\frac{N}{2}\right) - \frac{N}{2} \\
+& = \frac{N}{2}\ln N - \frac{N}{2}\ln 2 - \frac{N}{2}
+\end{align*}
+Substituting this back into the expansion of $\ln I$:
+\begin{align*}
+\ln I & \approx \frac{N}{2}\ln\pi + \frac{N}{2}\ln N - \ln N - \left( \frac{N}{2}\ln N - \frac{N}{2}\ln 2 - \frac{N}{2} \right) \\
+& = \frac{N}{2}\ln\pi - \ln N + \frac{N}{2}\ln 2 + \frac{N}{2} \\
+& = \frac{N}{2}\left[ 1 + \ln\pi + \ln 2 \right] - \ln N \\
+& = \frac{N}{2}\left[ 1 + \ln(2\pi) \right] - \ln N
+\end{align*}
+
+Dividing by $N$ and taking the thermodynamic large-$N$ limit, the term $\frac{\ln N}{N}$ vanishes. Thus, up to subleading terms in $N$:
+\[
+\frac{1}{N}\ln\langle Z_{\xi}(\kappa)\rangle_{\xi} = \frac{1}{2}[1+\ln(2\pi)] + \alpha \ln H(\kappa)
+\]
+
+This quantity is called the \textbf{annealed entropy} because it is calculated by averaging the partition function (the volume) over the disorder \textit{before} taking the logarithm ($\ln\langle Z \rangle$). 
+
+It is not necessarily equal to the \textbf{typical (or quenched) entropy}, defined as $N^{-1}\langle \ln Z_{\xi}(\kappa) \rangle_{\xi}$, where the average is taken \textit{after} the logarithm. Due to Jensen's inequality for the concave logarithm function, we generally have $\ln\langle Z \rangle \ge \langle \ln Z \rangle$. We already observed this exact phenomenon in the 2D warm-up (section c), where the annealed entropy $\ln(\pi/4) \approx -0.24$ was strictly greater than the quenched entropy $\ln(\pi/2)-1 \approx -0.55$. To compute the true typical entropy in high dimensions, the replica trick is required.
 
 \end{document}
