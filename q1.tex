@@ -705,5 +705,10 @@ Substituting this result back into the outer integral over $z_0$ (which we now d
     \Psi_n(q; \kappa) = \int_{-\infty}^\infty \frac{dz}{\sqrt{2\pi}} \exp\left(-\frac{z^2}{2}\right) \left[ H\left( \frac{\kappa - \sqrt{q}z}{\sqrt{1-q}} \right) \right]^n
 \end{equation}
 
+\subsection*{Part (l)}
+In summary, we computed the exact volume for $N=2$, demonstrating that the annealed and quenched averages fundamentally differ. For general $N$, we calculated the annealed entropy exactly in the thermodynamic limit using Stirling's approximation. To access the true quenched entropy, we set up the replica trick, observing that disorder averaging induces an effective interaction between previously independent replicas. We formalized this coupling by introducing the overlap matrix $Q_{ab}$ as a macroscopic collective coordinate, which reduced the complex microscopic integration to a saddle-point evaluation of an effective action $S_n(Q)$. 
 
+Finally, we applied a replica-symmetric ansatz to dramatically simplify the interaction term, and got the simpler action $S_{n}(q)$. To extract the solution for the action from part (k), we can use the saddle-point approximation. 
+
+To extract the quenched entropy from this setup, two major assumptions are still required: first, that the saddle-point matrix $Q^*$ and the effective action can be analytically continued to the non-integer limit $n \rightarrow 0$; and second, that the replica-symmetric assumption remains physically stable. If replica symmetry breaking occurs, we would need to find another structured assumption for $Q$ to effectively reduce its degrees of freedom.
 \end{document}
