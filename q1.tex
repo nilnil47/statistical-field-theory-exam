@@ -374,6 +374,49 @@ Therefore, evaluating the integral over the valid angular domain, we get:
 Z_{\xi}(0)=\frac{1}{2}(\pi-\delta)
 \]
 
+\subsection*{Part (b)}
+
+It is given that the directions of $\boldsymbol{\xi}^1$ and $\boldsymbol{\xi}^2$ are independent and uniformly distributed on the circle, which implies that the smaller angle between them, $\delta$, is uniformly distributed on $[0, \pi]$.
+
+First, we compute exactly $\langle Z_{\xi}(0)\rangle_{\xi}$. Because the expectation value is taken over the distribution of the angle $\delta$, we have:
+\begin{align*}
+\langle Z_{\xi}(0)\rangle_{\xi} &= \left\langle \frac{1}{2}(\pi-\delta) \right\rangle_{\xi} \\
+&= \frac{1}{2}\left(\pi - \langle \delta \rangle_{\xi}\right)
+\end{align*}
+Since $\delta \sim U(0, \pi)$, its expected value is $\langle \delta \rangle_{\xi} = \frac{\pi}{2}$. Therefore:
+\[
+\langle Z_{\xi}(0)\rangle_{\xi} = \frac{1}{2}\left(\pi - \frac{\pi}{2}\right) = \frac{\pi}{4}
+\]
+
+Now, let us calculate the expected value of the logarithm, $\langle \ln Z_{\xi}(0)\rangle_{\xi}$:
+\begin{align*}
+\langle \ln Z_{\xi}(0)\rangle_{\xi} &= \left\langle \ln\left[\frac{1}{2}(\pi-\delta)\right] \right\rangle_{\xi} \\
+&= \frac{1}{\pi}\int_{0}^{\pi} \ln\left[\frac{1}{2}(\pi-\delta)\right]\,\mathrm{d}\delta
+\end{align*}
+
+We perform a change of variables, letting $x = \frac{1}{2}(\pi-\delta)$, which gives $\mathrm{d}\delta = -2\,\mathrm{d}x$. The limits of integration change from $\delta=0 \to x=\frac{\pi}{2}$ and $\delta=\pi \to x=0$.
+The integral becomes:
+\begin{align*}
+\langle \ln Z_{\xi}(0)\rangle_{\xi} &= \frac{1}{\pi}\int_{\pi/2}^{0} \ln(x)\,(-2\,\mathrm{d}x) \\
+&= \frac{2}{\pi}\int_{0}^{\pi/2} \ln(x)\,\mathrm{d}x
+\end{align*}
+
+Using the known anti-derivative $\int \ln(x)\,\mathrm{d}x = x\ln(x) - x$, we evaluate the definite integral:
+\begin{align*}
+\langle \ln Z_{\xi}(0)\rangle_{\xi} &= \frac{2}{\pi} \Big[ x\ln(x) - x \Big]_{0}^{\pi/2} \\
+&= \frac{2}{\pi}\left(\frac{\pi}{2}\ln\left(\frac{\pi}{2}\right) - \frac{\pi}{2} - \lim_{x\to 0^+}(x\ln(x) - x)\right)
+\end{align*}
+Since $\lim_{x\to 0^+} x\ln(x) = 0$, we find:
+\[
+\langle \ln Z_{\xi}(0)\rangle_{\xi} = \ln\left(\frac{\pi}{2}\right) - 1
+\]
+
+Finally, comparing the two quantities, we see that $\ln \langle Z_{\xi}(0)\rangle_{\xi} = \ln\left(\frac{\pi}{4}\right) \approx -0.241$. 
+Evaluating the expected value of the logarithm, we get $\langle \ln Z_{\xi}(0)\rangle_{\xi} = \ln\left(\frac{\pi}{2}\right) - 1 \approx -0.548$.
+As expected by Jensen's inequality for the concave logarithm function, we have:
+\[
+\ln \langle Z_{\xi}(0)\rangle_{\xi} > \langle \ln Z_{\xi}(0)\rangle_{\xi}
+\]
 
 
 
