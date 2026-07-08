@@ -74,16 +74,6 @@ This Hamiltonian describes a one-dimensional Coulomb gas consisting of $N$ ident
 
 The potential $V(x)$ diverges logarithmically at the boundaries of the interval. As $x \to 0^+$, the term $-\alpha \ln x \to \infty$, acting as an impenetrable wall that prevents particles from crossing $x=0$. Similarly, as $x \to 1^-$, the term $-\gamma \ln(1-x) \to \infty$, acting as a wall at $x=1$. These walls strongly repel the particles, ensuring they remain strictly confined within the interval $(0,1)$.
 
-\textbf{Schematic Behavior of the Potential:}
-
-Depending on the parameters $\alpha$ and $\gamma$, the external potential $V(x)$ takes different forms:
-\begin{itemize}
-    \item \textbf{$\alpha = \gamma > 0$:} The potential is a symmetric "U" shape, diverging to $+\infty$ at both $x=0$ and $x=1$, with a minimum perfectly centered at $x = 0.5$.
-    \item \textbf{$\alpha > \gamma > 0$:} The potential is an asymmetric "U" shape diverging at both boundaries. Because the repulsion from the $x=0$ wall is stronger ($\alpha > \gamma$), the minimum is shifted to the right, towards $x=1$.
-    \item \textbf{$\alpha = 0, \gamma > 0$:} The wall at $x=0$ vanishes, and the potential is finite at the origin ($V(0)=0$). It monotonically increases and diverges to $+\infty$ as $x \to 1^-$.
-    \item \textbf{$\alpha = 0, \gamma = 0$:} The external potential is identically zero ($V(x) = 0$). The particles move freely within $(0,1)$ and only experience mutual repulsion.
-\end{itemize}
-
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{potential_plot.pdf}
@@ -327,5 +317,16 @@ We chose a matrix size of $N=100$ and simulated 20 independent realizations to b
     \item \textbf{$(\alpha, \gamma) = (0, 1/2)$:} The left edge is a hard edge at $x=0$ exhibiting a $1/\sqrt{x}$ divergence, because $\alpha=0$ removes the repulsive wall at the origin. However, the right logarithmic wall at $x=1$ (due to $\gamma=1/2$) remains intact, pushing particles to the left and forming a soft edge at $x_+ = 8/9 \approx 0.889$, where the density continuously vanishes.
     \item \textbf{Finite-size effects:} Several finite-$N$ effects are visible. First, near the divergent hard edges (e.g., at 0 and 1 in the first case), the theoretical macroscopic density reaches infinity, but the numerical histogram naturally saturates to a finite peak due to the finite number of eigenvalues ($N=100$) and the finite binning width. Second, near the soft edges (e.g., in the second and third cases), small histogram tails occasionally spill slightly past the strict macroscopic theoretical bounds $x_-$ and $x_+$.
 \end{itemize}
+
+\pagebreak
+\large \textbf{Question 2: The Jacobi Ensemble}
+\textbf{(a) Parameterization and Intersection}
+
+We parameterize the circle of radius $\sqrt{2}$ in $\mathbb{R}^2$ using the polar angle $\theta \in [0, 2\pi)$ as $w = \sqrt{2}(\cos \theta, \sin \theta)$. Let $\phi_1$ and $\phi_2$ denote the polar angles corresponding to the directions of the vectors $\xi^1$ and $\xi^2$ respectively. 
+
+The condition $\frac{1}{\sqrt{2}}\xi^1 \cdot w > 0$ restricts $w$ to a half-plane, which on the circle corresponds to the angular interval $(\phi_1 - \pi/2, \phi_1 + \pi/2)$. Since both constraints are independent, the allowed region for $w$ is the intersection of these two intervals. If $\delta = |\phi_1 - \phi_2|$ is the smaller angle between the vectors, the intersection of two intervals of length $\pi$ separated by $\delta$ results in an arc of length:
+\begin{equation}
+    L(\delta) = \pi - \delta
+\end{equation}
 
 \end{document}
